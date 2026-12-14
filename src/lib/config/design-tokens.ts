@@ -4,7 +4,9 @@
  * Digunakan untuk nilai-nilai desain yang dipakai di TypeScript.
  * Bukan untuk menggantikan Tailwind CSS.
  *
- * Warna, font, spacing, radius tetap menggunakan Tailwind + CSS Variables.
+ * Warna, font, spacing, radius tetap menggunakan Tailwind + CSS Variables
+ * (lihat src/app/globals.css). Nilai layout di sini harus sama dengan
+ * utility container-page dan section-y di globals.css.
  */
 
 export const DESIGN_TOKENS = {
