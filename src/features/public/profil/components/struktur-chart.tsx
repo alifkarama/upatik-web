@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Users } from "lucide-react";
 
 import { AvatarPegawai } from "@/components/common/avatar-pegawai";
 import { EmptyState } from "@/components/common/empty-state";
@@ -44,11 +45,22 @@ export function StrukturChart({
   return (
     <div className="space-y-12">
       {pohon.map((akar) => {
-        // Bawahan langsung dibagi per baris: tim (punya anggota) maks 3 per baris, perorangan maks 4.
-        const tim = akar.anak.filter((n) => n.anak.length > 0);
-        const tunggal = akar.anak.filter((n) => n.anak.length === 0);
-        const baris = [...potong(tim, 3), ...potong(tunggal, 4)];
-        const terakhir = akar.anak.length > 0 ? baris.at(-1)?.at(-1)?.id : undefined;
+        // Bawahan langsung: tim berketua (punya anggota) lalu divisi tanpa ketua. Bawahan tanpa
+        // anggota dengan jabatan sama digabung menjadi satu kartu divisi (mis. Divisi Pengelola Data).
+        const tim: Kelompok[] = akar.anak
+          .filter((n) => n.anak.length > 0)
+          .map((n) => ({ kunci: `p${n.id}`, ketua: n, anggota: n.anak }));
+        const divisi = new Map<string, Node[]>();
+        for (const n of akar.anak.filter((a) => a.anak.length === 0)) {
+          divisi.set(n.jabatan, [...(divisi.get(n.jabatan) ?? []), n]);
+        }
+        const tanpaKetua: Kelompok[] = [...divisi].map(([judul, anggota]) => ({
+          kunci: `d${anggota[0].id}`,
+          judul,
+          anggota,
+        }));
+        const baris = [...potong(tim, 3), ...potong(tanpaKetua, 4)];
+        const terakhir = baris.at(-1)?.at(-1)?.kunci;
         return (
           <div key={akar.id}>
             <div className="lg:flex lg:justify-center">
@@ -69,7 +81,7 @@ export function StrukturChart({
               >
                 {baris.map((isi, i) => (
                   <BarisStruktur
-                    key={isi[0].id}
+                    key={isi[0].kunci}
                     isi={isi}
                     lanjut={i < baris.length - 1}
                     terakhirId={terakhir}
@@ -91,6 +103,14 @@ function potong<T>(arr: T[], n: number): T[][] {
   return hasil;
 }
 
+/** Satu kartu di bawah pimpinan: tim berketua, atau divisi tanpa ketua (judul = nama divisi). */
+interface Kelompok {
+  kunci: string;
+  ketua?: Node;
+  judul?: string;
+  anggota: Node[];
+}
+
 const GARIS = "border-[color-mix(in_oklab,var(--primary)_55%,var(--background))]";
 
 /** Satu baris bawahan langsung beserta garis penghubungnya. */
@@ -100,10 +120,10 @@ function BarisStruktur({
   terakhirId,
   linkable,
 }: {
-  isi: Node[];
+  isi: Kelompok[];
   /** Masih ada baris di bawahnya: garis batang diteruskan ke bawah. */
   lanjut: boolean;
-  terakhirId?: number;
+  terakhirId?: string;
   linkable: boolean;
 }) {
   const n = isi.length;
@@ -132,33 +152,38 @@ function BarisStruktur({
           className={cn("absolute top-5 bottom-0 left-1/2 hidden border-l-2 lg:block", GARIS)}
         />
       )}
-      {isi.map((node) => (
+      {isi.map((k) => (
         <div
-          key={node.id}
+          key={k.kunci}
           className={cn(
             "relative pl-8 lg:pl-0",
             // HP: garis vertikal kiri (berhenti di node terakhir) + cabang horizontal.
             "before:absolute before:top-0 before:left-3 before:border-l-2",
-            node.id === terakhirId ? "before:h-9" : "before:-bottom-4",
+            k.kunci === terakhirId ? "before:h-9" : "before:-bottom-4",
             "after:absolute after:top-9 after:left-3 after:w-5 after:border-t-2",
             "before:border-[color-mix(in_oklab,var(--primary)_55%,var(--background))] after:border-[color-mix(in_oklab,var(--primary)_55%,var(--background))]",
             // Desktop: garis turun dari bus ke kartu.
             "lg:before:-top-5 lg:before:bottom-auto lg:before:left-1/2 lg:before:h-5 lg:after:hidden",
           )}
         >
-          {node.anak.length > 0 ? (
-            <div className="relative rounded-2xl border bg-card p-4 shadow-sm">
+          <div className="relative rounded-2xl border bg-card p-4 shadow-sm">
+            {k.ketua ? (
               <Orang
-                node={node}
+                node={k.ketua}
                 linkable={linkable}
                 className="border-0 bg-transparent p-0"
                 avatar="size-12 text-sm"
               />
-              <Anggota daftar={node.anak} linkable={linkable} />
-            </div>
-          ) : (
-            <Orang node={node} linkable={linkable} className="relative p-4 shadow-sm" />
-          )}
+            ) : (
+              <div className="flex items-center gap-3">
+                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+                  <Users className="size-5" aria-hidden />
+                </span>
+                <span className="text-sm leading-snug font-semibold">{k.judul}</span>
+              </div>
+            )}
+            <Anggota daftar={k.anggota} linkable={linkable} />
+          </div>
         </div>
       ))}
     </div>
