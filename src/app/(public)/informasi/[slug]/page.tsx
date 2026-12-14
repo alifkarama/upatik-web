@@ -6,10 +6,11 @@ import { ArrowLeft } from "lucide-react";
 import { RichText } from "@/components/common/rich-text";
 import { PageHeader } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
+import { InformasiList } from "@/features/public/informasi/components/informasi-list";
 import { InformasiThumbnail } from "@/features/public/informasi/components/informasi-thumbnail";
 import { LABEL_TIPE_INFORMASI } from "@/lib/config/label";
 import { formatTanggal, teksPolos } from "@/lib/format";
-import { getAllInformasi, getInformasiBySlug } from "@/services/informasi";
+import { getAllInformasi, getInformasiBySlug, getInformasiTerbaru } from "@/services/informasi";
 
 export async function generateStaticParams() {
   const semua = await getAllInformasi();
@@ -39,6 +40,7 @@ export default async function InformasiDetailPage({ params }: PageProps<"/inform
   const { slug } = await params;
   const info = await getInformasiBySlug(slug);
   if (!info) notFound();
+  const lainnya = (await getInformasiTerbaru(4)).filter((i) => i.id !== info.id).slice(0, 3);
   return (
     <>
       <PageHeader
@@ -64,6 +66,18 @@ export default async function InformasiDetailPage({ params }: PageProps<"/inform
           </Link>
         </div>
       </article>
+      {lainnya.length > 0 && (
+        <section aria-labelledby="informasi-lainnya" className="bg-muted">
+          <div className="container-page section-y">
+            <h2 id="informasi-lainnya" className="text-h3">
+              Informasi lainnya
+            </h2>
+            <div className="mt-8">
+              <InformasiList items={lainnya} />
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }

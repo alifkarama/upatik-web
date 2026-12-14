@@ -2,7 +2,10 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
-/** Pilihan filter berbentuk tautan (?kategori=...). Opsi pertama "Semua" berarti tanpa filter. */
+/**
+ * Pilihan filter berbentuk tautan (?kategori=...). Opsi pertama "Semua" berarti tanpa filter.
+ * Opsi dengan jumlah 0 disembunyikan (kecuali sedang aktif) agar tidak mengarah ke daftar kosong.
+ */
 export function FilterChips({
   options,
   aktif,
@@ -14,7 +17,10 @@ export function FilterChips({
   buatHref: (value?: string) => string;
   label?: string;
 }) {
-  const semua = [{ value: "", label: "Semua" }, ...options];
+  const semua = [
+    { value: "", label: "Semua" },
+    ...options.filter((o) => o.jumlah !== 0 || o.value === aktif),
+  ];
   return (
     <nav
       aria-label={label}

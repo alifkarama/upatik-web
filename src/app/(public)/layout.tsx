@@ -6,7 +6,7 @@ export default async function PublicLayout({ children }: { children: React.React
   const setting = await getSiteSetting();
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <SiteHeader />
+      <SiteHeader kontak={{ email: setting.email, telepon: setting.telepon }} />
       <main id="konten-utama" className="flex-1">
         {children}
       </main>

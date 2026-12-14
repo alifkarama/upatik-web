@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 
 import { Logo } from "@/components/layout/logo";
 import { NAV_PUBLIK } from "@/lib/config/navigasi";
+import { PERMOHONAN_ONLINE_URL, PNB_URL } from "@/lib/config/site";
 import type { SiteSetting } from "@/types/site-setting";
 
 export function SiteFooter({ setting }: { setting: SiteSetting }) {
@@ -10,6 +11,11 @@ export function SiteFooter({ setting }: { setting: SiteSetting }) {
     { nama: "Instagram", url: setting.instagram_url },
     ...setting.media_sosial_lain,
   ].filter((s) => s.url);
+  const tautan = [
+    { nama: "Permohonan Online", url: PERMOHONAN_ONLINE_URL },
+    { nama: "Politeknik Negeri Bali", url: PNB_URL },
+    ...sosmed,
+  ];
 
   return (
     <footer className="mt-auto bg-aurora text-ink-foreground">
@@ -57,25 +63,25 @@ export function SiteFooter({ setting }: { setting: SiteSetting }) {
           </ul>
         </nav>
 
-        {sosmed.length > 0 && (
-          <div>
-            <h2 className="text-eyebrow text-highlight">Media Sosial Resmi</h2>
-            <ul className="mt-4 space-y-2 text-sm text-ink-foreground/75">
-              {sosmed.map((s) => (
-                <li key={s.nama}>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline-offset-4 hover:text-ink-foreground hover:underline"
-                  >
-                    {s.nama}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <div>
+          <h2 className="text-eyebrow text-highlight">Tautan</h2>
+          <ul className="mt-4 space-y-2 text-sm text-ink-foreground/75">
+            {tautan.map((s) => (
+              <li key={s.nama}>
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 underline-offset-4 hover:text-ink-foreground hover:underline"
+                >
+                  {s.nama}
+                  <ArrowUpRight className="size-3.5" aria-hidden />
+                  <span className="sr-only">(membuka tab baru)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       <div className="border-t border-ink-foreground/10">
         <p className="container-page py-5 text-xs text-ink-foreground/60">

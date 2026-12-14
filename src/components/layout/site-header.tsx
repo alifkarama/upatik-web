@@ -3,10 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu } from "lucide-react";
+import { ChevronDown, ExternalLink, Mail, Menu, Phone } from "lucide-react";
 
 import { Logo } from "@/components/layout/logo";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { NAV_PUBLIK, isAktif } from "@/lib/config/navigasi";
+import { PERMOHONAN_ONLINE_URL } from "@/lib/config/site";
 import { cn } from "@/lib/utils";
 
 const linkClass = (aktif: boolean) =>
@@ -23,7 +24,7 @@ const linkClass = (aktif: boolean) =>
     aktif ? "bg-secondary text-secondary-foreground" : "text-foreground/75",
   );
 
-export function SiteHeader() {
+export function SiteHeader({ kontak }: { kontak: { email: string; telepon: string } }) {
   const pathname = usePathname();
   const [menuBuka, setMenuBuka] = useState(false);
   const tutup = () => setMenuBuka(false);
@@ -129,6 +130,34 @@ export function SiteHeader() {
                 ))}
               </ul>
             </nav>
+            <div className="mt-auto space-y-4 border-t px-4 py-6">
+              <a
+                href={PERMOHONAN_ONLINE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(buttonVariants({ size: "lg" }), "w-full")}
+              >
+                Permohonan online <ExternalLink data-icon="inline-end" aria-hidden />
+                <span className="sr-only">(membuka tab baru)</span>
+              </a>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                {kontak.email && (
+                  <li>
+                    <a
+                      href={`mailto:${kontak.email}`}
+                      className="inline-flex items-center gap-2 hover:text-foreground"
+                    >
+                      <Mail className="size-4" aria-hidden /> {kontak.email}
+                    </a>
+                  </li>
+                )}
+                {kontak.telepon && (
+                  <li className="flex items-center gap-2">
+                    <Phone className="size-4" aria-hidden /> {kontak.telepon}
+                  </li>
+                )}
+              </ul>
+            </div>
           </SheetContent>
         </Sheet>
       </div>

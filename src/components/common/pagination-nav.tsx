@@ -59,10 +59,10 @@ function PageLink({
     return (
       <span
         aria-disabled="true"
-        aria-label={label}
         className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "opacity-40")}
       >
         {children}
+        <span className="sr-only">{label}</span>
       </span>
     );
   }

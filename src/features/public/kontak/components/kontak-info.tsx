@@ -1,4 +1,13 @@
-import { Clock, Mail, MapPin, MessageCircle, Phone, Share2, type LucideIcon } from "lucide-react";
+import {
+  Clock,
+  ExternalLink,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Share2,
+  type LucideIcon,
+} from "lucide-react";
 
 import type { SiteSetting } from "@/types/site-setting";
 
@@ -80,18 +89,32 @@ export function KontakInfo({ setting }: { setting: SiteSetting }) {
           </Baris>
         )}
       </ul>
-      <div className="overflow-hidden rounded-xl border bg-muted">
-        {setting.maps_embed ? (
-          <iframe
-            src={setting.maps_embed}
-            title="Peta lokasi UPA TIK"
-            className="aspect-[4/3] h-full min-h-72 w-full"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-        ) : (
-          <p className="p-6 text-sm text-muted-foreground">Peta belum diatur.</p>
-        )}
+      <div className="space-y-3">
+        <div className="overflow-hidden rounded-2xl border bg-muted">
+          {setting.maps_embed ? (
+            <iframe
+              src={setting.maps_embed}
+              title="Peta lokasi UPA TIK"
+              className="aspect-[4/3] h-full min-h-72 w-full"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          ) : (
+            <div className="grid aspect-[4/3] min-h-72 place-items-center p-6 text-center text-muted-foreground">
+              <MapPin className="size-10" aria-hidden />
+            </div>
+          )}
+        </div>
+        <a
+          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(setting.alamat)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+        >
+          <MapPin className="size-4" aria-hidden /> Buka lokasi di Google Maps
+          <ExternalLink className="size-3.5" aria-hidden />
+          <span className="sr-only">(membuka tab baru)</span>
+        </a>
       </div>
     </div>
   );

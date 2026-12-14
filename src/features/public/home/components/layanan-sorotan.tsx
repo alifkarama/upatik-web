@@ -1,6 +1,4 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
+import { IKON_LAYANAN, IKON_LAYANAN_UMUM } from "@/lib/config/ikon-layanan";
 import type { Layanan } from "@/types/layanan";
 
 import { SectionHeading } from "./section-heading";
@@ -20,36 +18,23 @@ export function LayananSorotan({ items }: { items: Layanan[] }) {
           hrefLabel="Semua layanan"
         />
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((l, i) => (
-            <li key={l.id}>
-              <article className="group relative flex h-full card-hover flex-col rounded-2xl border bg-card p-6 focus-within:ring-3 focus-within:ring-ring/50">
-                <span
-                  aria-hidden
-                  className="grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-primary to-brand text-lg font-extrabold text-primary-foreground tabular-nums"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-5 text-h4">
-                  <Link
-                    href={`/layanan#${l.slug}`}
-                    className="outline-none after:absolute after:inset-0"
-                  >
-                    {l.nama}
-                  </Link>
-                </h3>
-                <p className="mt-2 line-clamp-3 flex-1 text-sm text-muted-foreground">
-                  {l.deskripsi}
-                </p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                  Selengkapnya
-                  <ArrowRight
-                    className="size-4 transition-transform group-hover:translate-x-0.5"
+          {items.map((l) => {
+            const Icon = IKON_LAYANAN[l.slug] ?? IKON_LAYANAN_UMUM;
+            return (
+              <li key={l.id}>
+                <article className="flex h-full flex-col rounded-2xl border bg-card p-6">
+                  <span
                     aria-hidden
-                  />
-                </span>
-              </article>
-            </li>
-          ))}
+                    className="grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-primary to-brand text-primary-foreground"
+                  >
+                    <Icon className="size-6" />
+                  </span>
+                  <h3 className="mt-5 text-h4">{l.nama}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{l.deskripsi}</p>
+                </article>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

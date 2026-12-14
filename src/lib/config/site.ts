@@ -4,3 +4,6 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:30
 
 // Permohonan layanan memakai form SION yang sudah ada di situs UPA TIK lama (login akun SION).
 export const PERMOHONAN_ONLINE_URL = "https://upatik.pnb.ac.id/login-sion";
+
+// Situs induk Politeknik Negeri Bali (tautan di footer).
+export const PNB_URL = "https://www.pnb.ac.id";

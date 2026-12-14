@@ -10,7 +10,7 @@ export default async function NotFound() {
   const setting = await getSiteSetting();
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <SiteHeader />
+      <SiteHeader kontak={{ email: setting.email, telepon: setting.telepon }} />
       <main
         id="konten-utama"
         className="container-page grid flex-1 place-items-center section-y text-center"
