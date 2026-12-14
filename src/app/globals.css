@@ -237,3 +237,80 @@
 @utility section-y {
   @apply py-14 md:py-18 lg:py-24;
 }
+
+/* Konten rich text (HTML dari editor admin): visi-misi, tupoksi, informasi, dll. */
+@layer components {
+  .rich-text {
+    @apply max-w-prose leading-relaxed text-foreground;
+  }
+  .rich-text > * + * {
+    @apply mt-4;
+  }
+  .rich-text h2 {
+    @apply mt-8 text-h3;
+  }
+  .rich-text h3 {
+    @apply mt-6 text-h4;
+  }
+  .rich-text ul {
+    @apply list-disc space-y-1.5 pl-6;
+  }
+  .rich-text ol {
+    @apply list-decimal space-y-1.5 pl-6;
+  }
+  .rich-text a {
+    @apply font-medium text-primary underline underline-offset-4;
+  }
+  .rich-text blockquote {
+    @apply border-l-4 border-highlight bg-muted/60 px-5 py-4 text-muted-foreground italic;
+  }
+  .rich-text img {
+    @apply my-6 h-auto max-w-full rounded-lg;
+  }
+  .rich-text strong {
+    @apply font-semibold;
+  }
+}
+
+/* Bagan struktur organisasi (StrukturChart): garis penghubung antar-node dari CSS. */
+@layer components {
+  .org-tree,
+  .org-tree ul {
+    @apply relative flex justify-center;
+  }
+  .org-tree ul {
+    @apply pt-5;
+  }
+  .org-tree li {
+    @apply relative flex flex-col items-center px-1.5 pt-5;
+  }
+  .org-tree li::before,
+  .org-tree li::after {
+    content: "";
+    @apply absolute top-0 right-1/2 h-5 w-1/2 border-t-2 border-border;
+  }
+  .org-tree li::after {
+    @apply right-auto left-1/2 border-l-2;
+  }
+  .org-tree li:only-child::before,
+  .org-tree li:only-child::after {
+    display: none;
+  }
+  .org-tree li:only-child {
+    @apply pt-0;
+  }
+  .org-tree li:first-child::before,
+  .org-tree li:last-child::after {
+    border: 0 none;
+  }
+  .org-tree li:last-child::before {
+    @apply rounded-tr-md border-r-2;
+  }
+  .org-tree li:first-child::after {
+    @apply rounded-tl-md;
+  }
+  .org-tree ul::before {
+    content: "";
+    @apply absolute top-0 left-1/2 h-5 border-l-2 border-border;
+  }
+}

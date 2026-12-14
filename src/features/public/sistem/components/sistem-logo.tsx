@@ -1,0 +1,35 @@
+import Image from "next/image";
+
+import { IKON_KATEGORI_SISTEM } from "@/lib/config/ikon-sistem";
+import { cn } from "@/lib/utils";
+import type { Sistem } from "@/types/sistem";
+
+export function SistemLogo({
+  sistem,
+  className,
+}: {
+  sistem: Pick<Sistem, "nama" | "logo" | "kategori">;
+  className?: string;
+}) {
+  const Icon = IKON_KATEGORI_SISTEM[sistem.kategori];
+  return (
+    <div
+      className={cn(
+        "relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-lg bg-secondary text-secondary-foreground",
+        className,
+      )}
+    >
+      {sistem.logo ? (
+        <Image
+          src={sistem.logo}
+          alt={`Logo ${sistem.nama}`}
+          fill
+          className="object-contain p-1.5"
+          unoptimized
+        />
+      ) : (
+        <Icon className="size-5" aria-hidden />
+      )}
+    </div>
+  );
+}
