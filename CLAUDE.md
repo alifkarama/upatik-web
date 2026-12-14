@@ -43,36 +43,78 @@ Sebelum commit: `npm run lint && npm run format:check && npm run build`.
 
 ## Struktur folder
 
-Struktur target (difinalkan di Fase 2). Semua kode ada di `src/`.
+Struktur final (Fase 2). Semua kode ada di `src/`. Folder yang belum berisi kode memakai `.gitkeep`; hapus `.gitkeep` begitu file pertama masuk.
 
 ```text
 src/
-├── app/                      # routing saja: page.tsx, layout.tsx tipis yang memanggil komponen features
-│   ├── (public)/             # halaman publik (sitemap bagian 5)
-│   └── admin/                # panel admin (sitemap bagian 6)
-├── features/                 # logika dan komponen per fitur (bagian 7 rancangan)
+├── app/                              # routing saja; page.tsx dan layout.tsx tipis yang memanggil features
+│   ├── (public)/                     # halaman publik (sitemap bagian 5), layout publik di Fase 5
+│   ├── admin/                        # panel admin (sitemap bagian 6), layout admin di Fase 7
+│   ├── layout.tsx                    # root layout: font, metadata dasar, lang="id"
+│   └── globals.css                   # Tailwind + token tema shadcn
+├── features/                         # komponen dan logika per fitur (bagian 7 rancangan)
 │   ├── public/
-│   │   ├── home/components/        # akses-cepat.tsx, statistik-ringkas.tsx
-│   │   ├── profil/components/      # struktur-chart.tsx, pegawai-list.tsx, pegawai-detail.tsx
-│   │   ├── layanan/
-│   │   ├── sistem/components/      # sistem-list.tsx, sistem-detail.tsx, status-kelola-badge.tsx
-│   │   ├── informasi/
-│   │   ├── download/
-│   │   ├── faq/
-│   │   └── kontak/
+│   │   ├── home/components/          # akses-cepat.tsx, statistik-ringkas.tsx
+│   │   ├── profil/components/        # struktur-chart.tsx, pegawai-list.tsx, pegawai-detail.tsx
+│   │   ├── layanan/components/
+│   │   ├── sistem/components/        # sistem-list.tsx, sistem-detail.tsx, status-kelola-badge.tsx
+│   │   ├── informasi/components/
+│   │   ├── download/components/
+│   │   ├── faq/components/
+│   │   └── kontak/components/
 │   └── admin/
-│       ├── dashboard/  konten/  pegawai/  sistem/  layanan/
-│       └── informasi/  download/  pengguna/  pengaturan/
+│       ├── dashboard/components/
+│       ├── konten/components/        # visi-misi, tupoksi, maklumat
+│       ├── pegawai/components/       # termasuk pilih atasan langsung + pratinjau org chart
+│       ├── sistem/components/
+│       ├── layanan/components/
+│       ├── informasi/components/
+│       ├── download/components/
+│       ├── faq/components/
+│       ├── pengguna/components/
+│       └── pengaturan/components/
 ├── components/
-│   ├── ui/                   # komponen shadcn (hasil `shadcn add`, boleh disesuaikan)
-│   └── layout/               # header, footer, breadcrumb, sidebar admin, dll.
-├── services/                 # lapisan API/fetcher per entity (dummy sekarang, Laravel nanti)
-├── data/dummy/               # dummy data per entity
-├── types/                    # tipe TypeScript per entity (kontrak API)
-└── lib/                      # utilitas (utils.ts, config, format tanggal/ukuran file)
+│   ├── ui/                           # komponen shadcn (hasil `shadcn add`, boleh disesuaikan)
+│   └── layout/                       # dipakai lintas fitur: header, footer, breadcrumb, sidebar admin
+├── services/                         # lapisan API per entity: pegawai.ts, sistem.ts, ... (dummy → Laravel)
+├── data/dummy/                       # dummy data per entity: pegawai.ts, sistem.ts, ...
+├── types/                            # tipe entity = kontrak API: pegawai.ts, sistem.ts, ...
+└── lib/
+    ├── utils.ts                      # cn()
+    └── config/design-tokens.ts       # nilai desain yang dipakai di TypeScript
 ```
 
-Isi folder fitur bila perlu: `components/`, `hooks/`, `utils.ts`. File yang hanya dipakai satu fitur tetap di folder fitur itu; yang dipakai lebih dari satu fitur pindah ke `components/` atau `lib/`.
+Isi folder fitur bila perlu: `components/`, `hooks/`, `utils.ts`. File yang hanya dipakai satu fitur tetap di folder fitur itu; yang dipakai lebih dari satu fitur pindah ke `components/` atau `lib/`. Satu file per entity di `types/`, `services/`, dan `data/dummy/`, dengan nama file sama (contoh `types/sistem.ts`, `services/sistem.ts`, `data/dummy/sistem.ts`).
+
+Alur data: `app/**/page.tsx` → `services/*` → `data/dummy/*` (nanti: endpoint Laravel). Komponen di `features/` menerima data lewat props atau memanggil service, tidak pernah meng-import `data/dummy` langsung.
+
+### Peta route ke fitur
+
+| Route publik                                                                                                                                     | Folder fitur                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- |
+| `/`                                                                                                                                              | `features/public/home`      |
+| `/profil/visi-misi`, `/profil/tupoksi`, `/profil/maklumat-pelayanan`, `/profil/struktur-organisasi`, `/profil/pegawai`, `/profil/pegawai/[slug]` | `features/public/profil`    |
+| `/layanan`                                                                                                                                       | `features/public/layanan`   |
+| `/sistem`, `/sistem/[slug]`                                                                                                                      | `features/public/sistem`    |
+| `/informasi`, `/informasi/[slug]`                                                                                                                | `features/public/informasi` |
+| `/download`                                                                                                                                      | `features/public/download`  |
+| `/faq`                                                                                                                                           | `features/public/faq`       |
+| `/kontak`                                                                                                                                        | `features/public/kontak`    |
+
+| Route admin                        | Folder fitur                                                             |
+| ---------------------------------- | ------------------------------------------------------------------------ |
+| `/admin/login`, `/admin/dashboard` | `features/admin/dashboard` (login memakai layout terpisah tanpa sidebar) |
+| `/admin/konten`                    | `features/admin/konten`                                                  |
+| `/admin/pegawai`                   | `features/admin/pegawai`                                                 |
+| `/admin/sistem`                    | `features/admin/sistem`                                                  |
+| `/admin/layanan`                   | `features/admin/layanan`                                                 |
+| `/admin/informasi`                 | `features/admin/informasi`                                               |
+| `/admin/download`                  | `features/admin/download`                                                |
+| `/admin/faq`                       | `features/admin/faq`                                                     |
+| `/admin/pengguna`                  | `features/admin/pengguna`                                                |
+| `/admin/pengaturan`                | `features/admin/pengaturan`                                              |
+
+Catatan: bagian 7 rancangan tidak mencantumkan `features/admin/faq`, tetapi sitemap admin (bagian 6) punya `/admin/faq`, jadi foldernya ditambahkan. Tidak ada folder untuk `/admin/struktur` atau `/admin/pengajuan`.
 
 ## Aturan penamaan
 
