@@ -136,6 +136,15 @@ Nama domain memakai Bahasa Indonesia sesuai rancangan (pegawai, sistem, layanan,
 - Server Component secara default; tambahkan `"use client"` hanya untuk komponen yang butuh state, event, atau API browser.
 - Import pakai alias `@/` (contoh `@/components/ui/button`), bukan path relatif yang panjang.
 - Gabungkan class dengan `cn()` dari `@/lib/utils`. Pakai token warna tema (`bg-primary`, `text-muted-foreground`), bukan warna mentah seperti `bg-zinc-50`.
-- Status kelola sistem wajib tampil jelas dan tidak ambigu di setiap tempat sistem ditampilkan.
+- Status kelola sistem wajib tampil jelas dan tidak ambigu di setiap tempat sistem ditampilkan. Pakai `STATUS_KELOLA` dari `@/lib/config/status-kelola` (label + ikon + varian badge), jangan menulis label atau warna sendiri.
+
+## Design system
+
+- Semua warna ada di `:root` dan `.dark` pada `src/app/globals.css`. Palet saat ini sementara; untuk warna resmi cukup ganti nilainya di sana.
+- Token tambahan selain bawaan shadcn: `highlight` (aksen kuning keemasan), `success`, `warning`, `info` (masing-masing punya `-soft` dan `-soft-foreground` untuk badge).
+- Font: Plus Jakarta Sans (`font-sans`, `font-heading`).
+- Tipografi: pakai utility `text-display`, `text-h1` sampai `text-h4`, `text-lead`, bukan ukuran acak.
+- Tata letak: `container-page` (lebar maks 1280px + padding samping) dan `section-y` (jarak antarbagian 56/72/96px).
+- Varian tambahan: Button `highlight` dan ukuran `xl`; Badge `success`, `warning`, `info`, `highlight`.
 - Target non-fungsional: responsif dari 360 px, WCAG 2.1 AA, metadata per halaman.
 - Format diurus Prettier (lebar baris 100, kutip ganda, titik koma). Jangan memformat manual.
