@@ -198,7 +198,7 @@ function BarisStruktur({
                 avatar="size-12 text-sm"
               />
             )}
-            <Anggota daftar={k.anggota} linkable={linkable} />
+            <Anggota daftar={k.anggota} linkable={linkable} judulKelompok={k.judul} />
           </div>
         </div>
       ))}
@@ -207,7 +207,16 @@ function BarisStruktur({
 }
 
 /** Daftar anggota tim, bergaris dari ketua ke tiap anggota (bertingkat bila ada level lebih dalam). */
-function Anggota({ daftar, linkable }: { daftar: Node[]; linkable: boolean }) {
+function Anggota({
+  daftar,
+  linkable,
+  judulKelompok,
+}: {
+  daftar: Node[];
+  linkable: boolean;
+  /** Nama divisi kartu ini; jabatan anggota yang sama persis tidak diulang di bawah namanya. */
+  judulKelompok?: string;
+}) {
   return (
     <ul className="mt-3 ml-6 space-y-1">
       {daftar.map((n, i) => (
@@ -228,8 +237,11 @@ function Anggota({ daftar, linkable }: { daftar: Node[]; linkable: boolean }) {
             linkable={linkable}
             className="border-0 bg-transparent px-2 py-1.5"
             avatar="size-9 text-xs"
+            tanpaJabatan={n.jabatan === judulKelompok}
           />
-          {n.anak.length > 0 && <Anggota daftar={n.anak} linkable={linkable} />}
+          {n.anak.length > 0 && (
+            <Anggota daftar={n.anak} linkable={linkable} judulKelompok={judulKelompok} />
+          )}
         </li>
       ))}
     </ul>
@@ -241,18 +253,22 @@ function Orang({
   linkable,
   className,
   avatar = "size-10 text-xs",
+  tanpaJabatan = false,
 }: {
   node: Node;
   linkable: boolean;
   className?: string;
   avatar?: string;
+  tanpaJabatan?: boolean;
 }) {
   const isi = (
     <>
       <AvatarPegawai nama={node.nama} foto={node.foto} className={avatar} />
       <span className="min-w-0">
         <span className="block text-sm leading-snug font-semibold">{node.nama}</span>
-        <span className="mt-0.5 block text-xs text-muted-foreground">{node.jabatan}</span>
+        {!tanpaJabatan && (
+          <span className="mt-0.5 block text-xs text-muted-foreground">{node.jabatan}</span>
+        )}
       </span>
     </>
   );

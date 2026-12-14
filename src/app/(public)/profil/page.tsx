@@ -7,6 +7,7 @@ import { ProfilKartuTeks, ProfilSection } from "@/features/public/profil/compone
 import { ProfilSectionNav } from "@/features/public/profil/components/profil-section-nav";
 import { StrukturChart } from "@/features/public/profil/components/struktur-chart";
 import { PROFIL_SECTIONS } from "@/features/public/profil/sections";
+import { teksPolos } from "@/lib/format";
 import { getKonten } from "@/services/konten";
 import { getPegawaiList } from "@/services/pegawai";
 import { getSistemList } from "@/services/sistem";
@@ -25,6 +26,17 @@ export default async function ProfilPage() {
     getPegawaiList(),
     getSistemList(),
   ]);
+  const adaIsi = (html: string) => teksPolos(html).length > 0;
+  const tampil = PROFIL_SECTIONS.filter(
+    (s) =>
+      (s.id !== "visi-misi" || adaIsi(visiMisi)) &&
+      (s.id !== "tupoksi" || adaIsi(tupoksi)) &&
+      (s.id !== "maklumat-pelayanan" || adaIsi(maklumat)),
+  );
+  // Latar selang-seling dihitung dari bagian yang benar-benar tampil.
+  const muted = (id: string) => tampil.findIndex((s) => s.id === id) % 2 === 1;
+  const ada = (id: string) => tampil.some((s) => s.id === id);
+
   return (
     <>
       <PageHeader
@@ -32,23 +44,38 @@ export default async function ProfilPage() {
         description="Mengenal Unit Penunjang Akademik Teknologi Informasi dan Komunikasi Politeknik Negeri Bali."
         breadcrumb={[{ label: "Profil" }]}
       />
-      <ProfilSectionNav sections={PROFIL_SECTIONS} />
+      <ProfilSectionNav sections={tampil} />
 
-      <ProfilSection id="visi-misi" eyebrow="Tentang kami" title="Visi dan Misi">
-        <ProfilKartuTeks>
-          <RichText html={visiMisi} className="max-w-none" />
-        </ProfilKartuTeks>
-      </ProfilSection>
-      <ProfilSection id="tupoksi" eyebrow="Peran" title="Tugas Pokok dan Fungsi" muted>
-        <ProfilKartuTeks>
-          <RichText html={tupoksi} className="max-w-none" />
-        </ProfilKartuTeks>
-      </ProfilSection>
+      {ada("visi-misi") && (
+        <ProfilSection
+          id="visi-misi"
+          eyebrow="Tentang kami"
+          title="Visi dan Misi"
+          muted={muted("visi-misi")}
+        >
+          <ProfilKartuTeks>
+            <RichText html={visiMisi} className="max-w-none" />
+          </ProfilKartuTeks>
+        </ProfilSection>
+      )}
+      {ada("tupoksi") && (
+        <ProfilSection
+          id="tupoksi"
+          eyebrow="Peran"
+          title="Tugas Pokok dan Fungsi"
+          muted={muted("tupoksi")}
+        >
+          <ProfilKartuTeks>
+            <RichText html={tupoksi} className="max-w-none" />
+          </ProfilKartuTeks>
+        </ProfilSection>
+      )}
       <ProfilSection
         id="struktur-organisasi"
         eyebrow="Organisasi"
         title="Struktur Organisasi"
         description="Disusun dari data atasan langsung setiap pegawai. Pilih nama untuk melihat detail."
+        muted={muted("struktur-organisasi")}
       >
         <StrukturChart items={pegawai} />
       </ProfilSection>
@@ -57,15 +84,22 @@ export default async function ProfilPage() {
         eyebrow="Tim kami"
         title="Direktori Pegawai"
         description="Kenali tim UPA TIK. Pilih kartu untuk melihat jabatan, atasan, dan sistem yang ditangani."
-        muted
+        muted={muted("pegawai")}
       >
         <PegawaiDirectory items={pegawai} sistem={sistem} />
       </ProfilSection>
-      <ProfilSection id="maklumat-pelayanan" eyebrow="Komitmen" title="Maklumat Pelayanan">
-        <ProfilKartuTeks>
-          <RichText html={maklumat} className="max-w-none" />
-        </ProfilKartuTeks>
-      </ProfilSection>
+      {ada("maklumat-pelayanan") && (
+        <ProfilSection
+          id="maklumat-pelayanan"
+          eyebrow="Komitmen"
+          title="Maklumat Pelayanan"
+          muted={muted("maklumat-pelayanan")}
+        >
+          <ProfilKartuTeks>
+            <RichText html={maklumat} className="max-w-none" />
+          </ProfilKartuTeks>
+        </ProfilSection>
+      )}
     </>
   );
 }
