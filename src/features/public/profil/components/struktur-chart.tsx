@@ -49,7 +49,12 @@ export function StrukturChart({
         // anggota dengan jabatan sama digabung menjadi satu kartu divisi (mis. Divisi Pengelola Data).
         const tim: Kelompok[] = akar.anak
           .filter((n) => n.anak.length > 0)
-          .map((n) => ({ kunci: `p${n.id}`, ketua: n, anggota: n.anak }));
+          .map((n) => ({
+            kunci: `p${n.id}`,
+            ketua: n,
+            judul: namaDivisi(n.anak),
+            anggota: n.anak,
+          }));
         const divisi = new Map<string, Node[]>();
         for (const n of akar.anak.filter((a) => a.anak.length === 0)) {
           divisi.set(n.jabatan, [...(divisi.get(n.jabatan) ?? []), n]);
@@ -95,6 +100,13 @@ export function StrukturChart({
       })}
     </div>
   );
+}
+
+/** Nama divisi tim = jabatan yang paling banyak dipakai anggotanya (mis. "Divisi Sistem Informasi"). */
+function namaDivisi(anggota: Node[]): string | undefined {
+  const hitung = new Map<string, number>();
+  for (const a of anggota) hitung.set(a.jabatan, (hitung.get(a.jabatan) ?? 0) + 1);
+  return [...hitung].sort((x, y) => y[1] - x[1])[0]?.[0];
 }
 
 function potong<T>(arr: T[], n: number): T[][] {
@@ -167,20 +179,24 @@ function BarisStruktur({
           )}
         >
           <div className="relative rounded-2xl border bg-card p-4 shadow-sm">
-            {k.ketua ? (
-              <Orang
-                node={k.ketua}
-                linkable={linkable}
-                className="border-0 bg-transparent p-0"
-                avatar="size-12 text-sm"
-              />
-            ) : (
+            {k.judul && (
               <div className="flex items-center gap-3">
                 <span className="grid size-12 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
                   <Users className="size-5" aria-hidden />
                 </span>
                 <span className="text-sm leading-snug font-semibold">{k.judul}</span>
               </div>
+            )}
+            {k.ketua && (
+              <Orang
+                node={k.ketua}
+                linkable={linkable}
+                className={cn(
+                  "border-0 bg-transparent p-0",
+                  k.judul && "mt-4 rounded-none border-t pt-4",
+                )}
+                avatar="size-12 text-sm"
+              />
             )}
             <Anggota daftar={k.anggota} linkable={linkable} />
           </div>
