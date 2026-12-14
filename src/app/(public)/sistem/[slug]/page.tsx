@@ -4,12 +4,7 @@ import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/layout/page-header";
 import { SistemDetail, SistemDetailAksi } from "@/features/public/sistem/components/sistem-detail";
 import { getPegawaiById } from "@/services/pegawai";
-import { getSistemBySlug, getSistemList } from "@/services/sistem";
-
-export async function generateStaticParams() {
-  const sistem = await getSistemList();
-  return sistem.map((s) => ({ slug: s.slug }));
-}
+import { getSistemBySlug } from "@/services/sistem";
 
 export async function generateMetadata({ params }: PageProps<"/sistem/[slug]">): Promise<Metadata> {
   const { slug } = await params;

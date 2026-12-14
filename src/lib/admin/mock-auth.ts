@@ -3,8 +3,7 @@
 import { userDummy } from "@/data/dummy/user";
 import type { User } from "@/types/user";
 
-// MOCK AUTH (Fase 7–9). Sesi disimpan di localStorage browser.
-// Fase 11: ganti dengan login ke Laravel (token Sanctum) dan pemeriksaan di proxy.ts / server.
+// MOCK AUTH, hanya untuk mode dummy (NEXT_PUBLIC_USE_DUMMY=true). Sesi disimpan di localStorage.
 
 const KEY = "upatik-admin:sesi";
 /** Kata sandi contoh untuk semua akun dummy. */

@@ -10,12 +10,7 @@ import { InformasiList } from "@/features/public/informasi/components/informasi-
 import { InformasiThumbnail } from "@/features/public/informasi/components/informasi-thumbnail";
 import { LABEL_TIPE_INFORMASI } from "@/lib/config/label";
 import { formatTanggal, teksPolos } from "@/lib/format";
-import { getAllInformasi, getInformasiBySlug, getInformasiTerbaru } from "@/services/informasi";
-
-export async function generateStaticParams() {
-  const semua = await getAllInformasi();
-  return semua.map((i) => ({ slug: i.slug }));
-}
+import { getInformasiBySlug, getInformasiTerbaru } from "@/services/informasi";
 
 export async function generateMetadata({
   params,

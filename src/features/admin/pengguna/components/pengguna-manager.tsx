@@ -6,9 +6,12 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { useCrudStore } from "@/lib/admin/use-crud-store";
 import { useSesi } from "@/lib/admin/use-sesi";
+import { USE_DUMMY } from "@/lib/config/api";
 import type { User } from "@/types/user";
 
-type Draft = Omit<User, "id">;
+/** Kata sandi hanya dikirim ke server, tidak pernah ada di data User. */
+type UserForm = User & { password?: string };
+type Draft = Omit<UserForm, "id">;
 
 export function PenggunaManager({ initial }: { initial: User[] }) {
   const store = useCrudStore<User>("pengguna", initial);
@@ -34,12 +37,22 @@ export function PenggunaManager({ initial }: { initial: User[] }) {
       <FormField
         id="password"
         label={id != null ? "Kata sandi baru (opsional)" : "Kata sandi awal"}
-        hint="Mode contoh: kata sandi belum disimpan. Fase 11 dikirim ke Laravel."
+        error={errors.password}
+        hint={
+          USE_DUMMY
+            ? "Mode contoh: kata sandi tidak disimpan."
+            : id != null
+              ? "Kosongkan bila tidak ingin mengganti. Minimal 8 karakter."
+              : "Minimal 8 karakter."
+        }
+        required={id == null && !USE_DUMMY}
       >
         <Input
-          {...ariaField("password", undefined, "hint")}
+          {...ariaField("password", errors.password, "hint")}
           type="password"
           autoComplete="new-password"
+          value={value.password ?? ""}
+          onChange={(e) => set("password", e.target.value)}
         />
       </FormField>
       <p className="text-sm text-muted-foreground">
@@ -49,11 +62,13 @@ export function PenggunaManager({ initial }: { initial: User[] }) {
   );
 
   return (
-    <ResourceManager<User>
+    <ResourceManager<UserForm>
       title="Pengguna"
       description="Akun admin yang dapat mengelola konten situs."
       namaItem="pengguna"
       items={store.items}
+      memuat={store.memuat}
+      galatMuat={store.galat}
       teksCari={(u) => `${u.nama} ${u.email}`}
       labelItem={(u) => u.nama}
       lebarDialog="sm:max-w-md"
@@ -66,12 +81,16 @@ export function PenggunaManager({ initial }: { initial: User[] }) {
           className: "hidden md:table-cell",
         },
       ]}
-      kosong={() => ({ nama: "", email: "", role: "admin" })}
+      kosong={() => ({ nama: "", email: "", role: "admin", password: "" })}
       validasi={(v, items, id) => {
         const err = wajib<Draft>(v, ["nama", "email"], { nama: "Nama", email: "Email" });
         if (v.email && !/^\S+@\S+\.\S+$/.test(v.email)) err.email = "Format email tidak valid.";
         else if (items.some((u) => u.email === v.email && u.id !== id))
           err.email = "Email sudah terdaftar.";
+        if (!USE_DUMMY) {
+          if (id == null && !v.password) err.password = "Kata sandi wajib diisi.";
+          else if (v.password && v.password.length < 8) err.password = "Minimal 8 karakter.";
+        }
         return err;
       }}
       renderForm={renderForm}
@@ -82,7 +101,7 @@ export function PenggunaManager({ initial }: { initial: User[] }) {
           alert("Tidak dapat menghapus akun yang sedang dipakai.");
           return false;
         }
-        store.remove(id);
+        return store.remove(id);
       }}
     />
   );

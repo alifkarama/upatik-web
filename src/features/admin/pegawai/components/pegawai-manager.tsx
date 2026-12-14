@@ -25,6 +25,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { StrukturChart } from "@/features/public/profil/components/struktur-chart";
 import { useCrudStore } from "@/lib/admin/use-crud-store";
+import { USE_DUMMY } from "@/lib/config/api";
 import { LABEL_KATEGORI_JABATAN } from "@/lib/config/label";
 import type { KategoriJabatan, Pegawai } from "@/types/pegawai";
 
@@ -152,7 +153,7 @@ export function PegawaiManager({ initial }: { initial: Pegawai[] }) {
             }
           />
         </FormField>
-        <FormField id="email" label="Email" error={errors.email} required>
+        <FormField id="email" label="Email (opsional)" error={errors.email}>
           <Input
             {...ariaField("email", errors.email)}
             type="email"
@@ -196,6 +197,8 @@ export function PegawaiManager({ initial }: { initial: Pegawai[] }) {
         title="Pegawai"
         description="Data pegawai sekaligus pembentuk struktur organisasi lewat atasan langsung."
         namaItem="pegawai"
+        memuat={store.memuat}
+        galatMuat={store.galat}
         items={[...store.items].sort((a, b) => a.level - b.level || a.urutan - b.urutan)}
         teksCari={(p) => `${p.nama} ${p.jabatan}`}
         labelItem={(p) => p.nama}
@@ -245,10 +248,9 @@ export function PegawaiManager({ initial }: { initial: Pegawai[] }) {
           urutan: 1,
         })}
         validasi={(v, items, id) => {
-          const err = wajib<Draft>(v, ["nama", "jabatan", "email"], {
+          const err = wajib<Draft>(v, ["nama", "jabatan"], {
             nama: "Nama",
             jabatan: "Jabatan",
-            email: "Email",
           });
           const slug = cekSlug(v.slug, items, id);
           if (slug) err.slug = slug;
@@ -264,7 +266,9 @@ export function PegawaiManager({ initial }: { initial: Pegawai[] }) {
         onCreate={store.create}
         onUpdate={store.update}
         onRemove={(id) => {
-          // Bawahan dari pegawai yang dihapus dipindah ke atasan pegawai tersebut.
+          // Mode API: server menolak (422) bila pegawai masih punya bawahan.
+          if (!USE_DUMMY) return store.remove(id);
+          // Mode dummy: bawahan dari pegawai yang dihapus dipindah ke atasan pegawai tersebut.
           const dihapus = store.items.find((p) => p.id === id);
           store.replaceAll(
             store.items

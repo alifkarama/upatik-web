@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { apiFetch } from "@/lib/api/client";
+import { USE_DUMMY } from "@/lib/config/api";
 import { cn } from "@/lib/utils";
 
 type Aksi = "bold" | "italic" | "h2" | "h3" | "ul" | "ol" | "quote" | "link" | "image";
@@ -119,10 +121,19 @@ export function RichTextEditor({
           onChange={(e) => {
             const file = e.target.files?.[0];
             if (!file) return;
+            e.target.value = "";
+            if (!USE_DUMMY) {
+              // Mode API: unggah ke Laravel (POST /admin/upload), sisipkan URL publiknya.
+              const fd = new FormData();
+              fd.append("file", file);
+              apiFetch<{ data: { url: string } }>("/admin/upload", { method: "POST", body: fd })
+                .then((r) => exec("insertImage", r.data.url))
+                .catch((err: Error) => alert(`Gagal mengunggah gambar: ${err.message}`));
+              return;
+            }
             const reader = new FileReader();
             reader.onload = () => exec("insertImage", String(reader.result));
             reader.readAsDataURL(file);
-            e.target.value = "";
           }}
         />
       </div>

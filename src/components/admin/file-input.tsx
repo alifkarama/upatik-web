@@ -3,11 +3,12 @@
 import { Upload, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { daftarkanFile } from "@/lib/admin/file-registry";
 import { formatUkuranFile } from "@/lib/format";
 
 /**
- * Pilih file (MOCK). Untuk sementara file dibaca sebagai data URL di browser.
- * Fase 11: unggah ke Laravel → MinIO, lalu simpan URL yang dikembalikan.
+ * Pilih file. Nilainya data URL untuk pratinjau; file aslinya dicatat di file-registry dan
+ * diunggah ke Laravel (MinIO) saat form disimpan. Mode dummy: data URL disimpan di browser.
  */
 export function FileInput({
   id,
@@ -53,8 +54,11 @@ export function FileInput({
                 return;
               }
               const reader = new FileReader();
-              reader.onload = () =>
-                onChange(String(reader.result), { size: file.size, name: file.name });
+              reader.onload = () => {
+                const url = String(reader.result);
+                daftarkanFile(url, file);
+                onChange(url, { size: file.size, name: file.name });
+              };
               reader.readAsDataURL(file);
             }}
           />

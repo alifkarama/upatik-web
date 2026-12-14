@@ -8,8 +8,9 @@ import { FormField, ariaField } from "@/components/admin/form-field";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { MOCK_PASSWORD, mockLogin } from "@/lib/admin/mock-auth";
-import { useSesi } from "@/lib/admin/use-sesi";
+import { MOCK_PASSWORD } from "@/lib/admin/mock-auth";
+import { login, useSesi } from "@/lib/admin/use-sesi";
+import { USE_DUMMY } from "@/lib/config/api";
 
 export function LoginForm() {
   const router = useRouter();
@@ -17,20 +18,23 @@ export function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [proses, setProses] = useState(false);
 
   useEffect(() => {
     if (sesi) router.replace("/admin/dashboard");
   }, [sesi, router]);
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password) {
       setError("Email dan kata sandi wajib diisi.");
       return;
     }
-    const user = mockLogin(email, password);
-    if (!user) {
-      setError("Email atau kata sandi salah.");
+    setProses(true);
+    const galat = await login(email, password);
+    setProses(false);
+    if (galat) {
+      setError(galat);
       return;
     }
     router.replace("/admin/dashboard");
@@ -65,17 +69,19 @@ export function LoginForm() {
               onChange={(e) => setPassword(e.target.value)}
             />
           </FormField>
-          <Button type="submit" size="lg" className="w-full">
-            <LogIn data-icon="inline-start" aria-hidden /> Masuk
+          <Button type="submit" size="lg" className="w-full" disabled={proses}>
+            <LogIn data-icon="inline-start" aria-hidden /> {proses ? "Memeriksa…" : "Masuk"}
           </Button>
         </form>
-        <p className="mt-4 flex gap-2 rounded-lg bg-info-soft p-3 text-xs text-info-soft-foreground">
-          <Info className="size-4 shrink-0" aria-hidden />
-          <span>
-            Mode contoh (belum terhubung server): masuk dengan <strong>admin@contoh.ac.id</strong>{" "}
-            dan kata sandi <strong>{MOCK_PASSWORD}</strong>.
-          </span>
-        </p>
+        {USE_DUMMY && (
+          <p className="mt-4 flex gap-2 rounded-lg bg-info-soft p-3 text-xs text-info-soft-foreground">
+            <Info className="size-4 shrink-0" aria-hidden />
+            <span>
+              Mode contoh (belum terhubung server): masuk dengan <strong>admin@contoh.ac.id</strong>{" "}
+              dan kata sandi <strong>{MOCK_PASSWORD}</strong>.
+            </span>
+          </p>
+        )}
       </CardContent>
     </Card>
   );

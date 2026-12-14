@@ -79,6 +79,8 @@ export function FaqManager({ initial }: { initial: Faq[] }) {
       title="FAQ"
       description="Pertanyaan yang sering diajukan, dikelompokkan per kategori."
       namaItem="FAQ"
+      memuat={store.memuat}
+      galatMuat={store.galat}
       items={[...store.items].sort(
         (a, b) => a.kategori.localeCompare(b.kategori) || a.urutan - b.urutan,
       )}

@@ -16,8 +16,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { mockLogout } from "@/lib/admin/mock-auth";
+import { logout } from "@/lib/admin/use-sesi";
 import { resetSemuaData } from "@/lib/admin/use-crud-store";
+import { USE_DUMMY } from "@/lib/config/api";
 import { inisial } from "@/lib/format";
 import type { User } from "@/types/user";
 
@@ -72,12 +73,14 @@ export function AdminTopbar({ user }: { user: User }) {
             </DropdownMenuLabel>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={() => resetSemuaData()}>
-            <RotateCcw /> Kembalikan data contoh
-          </DropdownMenuItem>
+          {USE_DUMMY && (
+            <DropdownMenuItem onClick={() => resetSemuaData()}>
+              <RotateCcw /> Kembalikan data contoh
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem
-            onClick={() => {
-              mockLogout();
+            onClick={async () => {
+              await logout();
               router.replace("/admin/login");
             }}
           >

@@ -166,6 +166,8 @@ export function SistemManager({ initial, pegawai }: { initial: Sistem[]; pegawai
       title="Sistem"
       description="Katalog sistem informasi kampus, termasuk software berlisensi dan Akses Cepat beranda."
       namaItem="sistem"
+      memuat={store.memuat}
+      galatMuat={store.galat}
       items={[...store.items].sort((a, b) => a.urutan - b.urutan)}
       teksCari={(s) => `${s.nama} ${LABEL_KATEGORI_SISTEM[s.kategori]}`}
       labelItem={(s) => s.nama}

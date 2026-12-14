@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { SITE_URL } from "@/lib/config/site";
-import { getAllInformasi } from "@/services/informasi";
+import { getInformasiList } from "@/services/informasi";
 import { getPegawaiList } from "@/services/pegawai";
 import { getSistemList } from "@/services/sistem";
 
@@ -20,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [pegawai, sistem, informasi] = await Promise.all([
     getPegawaiList(),
     getSistemList(),
-    getAllInformasi(),
+    getInformasiList({ per_page: 50 }).then((r) => r.data),
   ]);
   return [
     ...STATIS.map((p) => ({ url: `${SITE_URL}${p}` })),

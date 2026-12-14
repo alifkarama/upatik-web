@@ -54,6 +54,8 @@ export function LayananManager({ initial }: { initial: Layanan[] }) {
       description="Deskripsi layanan UPA TIK. Murni informatif, tanpa form permohonan."
       namaItem="layanan"
       items={store.items}
+      memuat={store.memuat}
+      galatMuat={store.galat}
       teksCari={(l) => `${l.nama} ${l.deskripsi}`}
       labelItem={(l) => l.nama}
       kolom={[

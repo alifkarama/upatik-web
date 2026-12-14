@@ -9,7 +9,7 @@ import { useSesi } from "@/lib/admin/use-sesi";
 import { AdminSidebar } from "./admin-sidebar";
 import { AdminTopbar } from "./admin-topbar";
 
-/** Layout terproteksi panel admin (mock auth). Belum login → diarahkan ke /admin/login. */
+/** Layout terproteksi panel admin. Sesi tidak valid / belum login → diarahkan ke /admin/login. */
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const user = useSesi();
   const router = useRouter();

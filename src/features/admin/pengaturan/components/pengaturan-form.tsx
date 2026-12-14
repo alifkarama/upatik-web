@@ -21,7 +21,7 @@ export function PengaturanForm({ initial }: { initial: SiteSetting }) {
   const set = <K extends keyof SiteSetting>(k: K, val: SiteSetting[K]) =>
     setDraft({ ...v, [k]: val });
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const err: typeof errors = {};
     if (!v.nama_situs.trim()) err.nama_situs = "Nama situs wajib diisi.";
@@ -31,9 +31,18 @@ export function PengaturanForm({ initial }: { initial: SiteSetting }) {
       err.whatsapp = "Hanya angka, format internasional (mis. 62812…).";
     setErrors(err);
     if (Object.keys(err).length) return;
-    simpan({ ...v, media_sosial_lain: v.media_sosial_lain.filter((s) => s.nama && s.url) });
-    setDraft(null);
-    setPesan("Pengaturan disimpan.");
+    try {
+      await simpan({ ...v, media_sosial_lain: v.media_sosial_lain.filter((s) => s.nama && s.url) });
+      setDraft(null);
+      setPesan("Pengaturan disimpan.");
+    } catch (galat) {
+      const e = galat as { message: string; errors?: Record<string, string[]> };
+      const fieldErr = Object.fromEntries(
+        Object.entries(e.errors ?? {}).map(([k, m]) => [k.split(".")[0], m[0]]),
+      );
+      setErrors(fieldErr as typeof errors);
+      setPesan(`Gagal menyimpan: ${e.message}`);
+    }
   };
 
   return (

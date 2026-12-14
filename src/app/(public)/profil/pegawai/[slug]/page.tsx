@@ -3,13 +3,8 @@ import { notFound } from "next/navigation";
 
 import { PageHeader } from "@/components/layout/page-header";
 import { PegawaiDetail } from "@/features/public/profil/components/pegawai-detail";
-import { getPegawaiById, getPegawaiBySlug, getPegawaiList } from "@/services/pegawai";
+import { getPegawaiById, getPegawaiBySlug } from "@/services/pegawai";
 import { getSistemByPic } from "@/services/sistem";
-
-export async function generateStaticParams() {
-  const pegawai = await getPegawaiList();
-  return pegawai.map((p) => ({ slug: p.slug }));
-}
 
 export async function generateMetadata({
   params,

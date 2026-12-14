@@ -68,6 +68,8 @@ export function DownloadManager({ initial }: { initial: Download[] }) {
       title="Download"
       description="Formulir, panduan, template, dan dokumen kebijakan TIK."
       namaItem="dokumen"
+      memuat={store.memuat}
+      galatMuat={store.galat}
       items={[...store.items].sort((a, b) => b.updated_at.localeCompare(a.updated_at))}
       teksCari={(d) => `${d.judul} ${LABEL_KATEGORI_DOWNLOAD[d.kategori]}`}
       labelItem={(d) => d.judul}

@@ -110,6 +110,8 @@ export function InformasiManager({ initial }: { initial: Informasi[] }) {
       title="Informasi"
       description="Berita dan pengumuman. Foto kegiatan disisipkan langsung di konten."
       namaItem="informasi"
+      memuat={store.memuat}
+      galatMuat={store.galat}
       items={[...store.items].sort((a, b) => b.tanggal_publish.localeCompare(a.tanggal_publish))}
       teksCari={(i) => i.judul}
       labelItem={(i) => i.judul}

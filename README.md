@@ -7,26 +7,54 @@ Konten dikelola lewat panel admin.
 Rancangan lengkap: [`docs/rancangan-final.md`](docs/rancangan-final.md). Konvensi kode:
 [`CLAUDE.md`](CLAUDE.md).
 
-## Menjalankan
+## Menjalankan (terhubung ke API Laravel)
 
-Butuh Node.js 20.9 atau lebih baru.
+Butuh Node.js 20.9+ dan backend [`upatik-api`](https://github.com/alifkarama/upatik-api) yang berjalan.
 
-```bash
-npm install
-npm run dev
-```
+1. **Jalankan API** (di folder `upatik-api`, lihat README-nya untuk instalasi pertama):
 
-Buka http://localhost:3000. Panel admin ada di http://localhost:3000/admin.
+   ```bash
+   php artisan migrate --seed   # sekali saja: tabel + data awal + akun admin
+   php artisan serve            # http://localhost:8000/api
+   ```
 
-## Status saat ini: frontend dengan dummy data (Fase 1–9)
+2. **Jalankan web** (di folder ini):
 
-- Semua halaman publik dan admin sudah ada, memakai **dummy data** dari `src/data/dummy/`
-  melalui lapisan `src/services/`.
-- **Login admin masih contoh (mock):** email `admin@contoh.ac.id`, kata sandi `admin123`.
-- Perubahan di panel admin **disimpan di browser** (localStorage) dan belum memengaruhi
-  halaman publik. Menu akun → "Kembalikan data contoh" mengembalikan data awal.
-- Upload file (foto, logo, dokumen) dibaca di browser saja; belum ke MinIO.
-- Laravel REST API + MySQL + MinIO dikerjakan di Fase 10–11.
+   ```bash
+   npm install
+   copy .env.example .env.local   # Windows CMD; Git Bash/macOS/Linux: cp .env.example .env.local
+   npm run dev
+   ```
+
+3. Buka http://localhost:3000. Panel admin: http://localhost:3000/admin, masuk dengan
+   `admin@pnb.ac.id` / `password` (akun dari seeder API; ganti kata sandinya setelah masuk).
+
+Perubahan di panel admin langsung tersimpan di database lewat API dan tampil di halaman publik.
+
+### Tanpa backend (dummy data)
+
+Isi `NEXT_PUBLIC_USE_DUMMY=true` di `.env.local`, lalu jalankan ulang `npm run dev`. Situs memakai
+`src/data/dummy/`, login contoh `admin@contoh.ac.id` / `admin123`, dan perubahan admin hanya
+disimpan di browser.
+
+### Variabel lingkungan
+
+| Variabel                | Bawaan                      | Fungsi                                         |
+| ----------------------- | --------------------------- | ---------------------------------------------- |
+| `API_URL`               | `http://localhost:8000/api` | URL API Laravel, dipanggil dari server Next.js |
+| `NEXT_PUBLIC_USE_DUMMY` | `false`                     | `true` = pakai dummy data tanpa backend        |
+| `NEXT_PUBLIC_SITE_URL`  | `http://localhost:3000`     | URL situs untuk sitemap dan metadata           |
+
+### Cara kerja
+
+- Halaman publik mengambil data di server lewat `src/services/` (tanpa cache, jadi perubahan admin
+  langsung terlihat). Bila API mati, tampil halaman "Data belum dapat dimuat".
+- Browser tidak memanggil Laravel langsung. Panel admin memanggil route Next.js `/api/auth/*` dan
+  `/api/admin/*`, yang meneruskan ke Laravel dengan token Sanctum dari **cookie httpOnly**
+  (token tidak pernah tersimpan di localStorage). `src/proxy.ts` mengarahkan `/admin` ke halaman
+  login bila belum masuk.
+- Upload foto, logo, thumbnail, dokumen, dan gambar di editor dikirim ke Laravel (disk lokal atau
+  MinIO sesuai `UPLOAD_DISK` di API).
 
 ## Perintah
 
@@ -38,8 +66,6 @@ Buka http://localhost:3000. Panel admin ada di http://localhost:3000/admin.
 | `npm run lint`      | ESLint                                    |
 | `npm run format`    | Prettier (termasuk urutan class Tailwind) |
 | `npm run typecheck` | Pemeriksaan TypeScript                    |
-
-Variabel lingkungan opsional: `NEXT_PUBLIC_SITE_URL` (URL situs untuk sitemap dan metadata).
 
 ## Tampilan berantakan setelah `git pull`?
 

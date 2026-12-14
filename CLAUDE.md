@@ -129,12 +129,19 @@ Route admin memakai route group: `app/admin/(auth)/login` (tanpa sidebar) dan `a
 
 Catatan: bagian 7 rancangan tidak mencantumkan `features/admin/faq`, tetapi sitemap admin (bagian 6) punya `/admin/faq`, jadi foldernya ditambahkan. Tidak ada folder untuk `/admin/struktur` atau `/admin/pengajuan`.
 
-## Panel admin (mock, Fase 7–9)
+## Integrasi API (Fase 10–11)
 
-- Login contoh: `admin@contoh.ac.id` / `admin123` (`src/lib/admin/mock-auth.ts`). Sesi di localStorage.
-- Setiap halaman CRUD memakai `ResourceManager` (daftar + cari + paginasi + dialog form + konfirmasi hapus). Form ditulis sebagai fungsi `renderForm`, bukan komponen di dalam komponen (agar input tidak kehilangan fokus).
-- Data admin: nilai awal dari services, perubahan disimpan di localStorage lewat `useCrudStore` / `usePersistedState`. Halaman publik belum membaca perubahan ini; itu terjadi setelah integrasi Laravel.
-- Fase 11: ganti `mock-auth` dengan login Laravel dan `use-crud-store` dengan pemanggilan API; komponen tidak berubah.
+- Backend: repo `alifkarama/upatik-api` (Laravel). Kontrak endpoint: `docs/api.md` di repo itu.
+- `src/lib/config/api.ts`: `USE_DUMMY` (`NEXT_PUBLIC_USE_DUMMY=true` → dummy data + login contoh), `API_URL` (bawaan `http://localhost:8000/api`), nama cookie token.
+- Services (`src/services/`) memanggil API lewat `src/lib/api/server.ts` (server saja, `cache: "no-store"`); cabang dummy tetap ada untuk mode tanpa backend.
+- Panel admin tidak memanggil Laravel langsung: `src/app/api/auth/*` (login/logout/me) dan `src/app/api/admin/[...path]` meneruskan ke Laravel dengan token Sanctum dari cookie httpOnly (`src/lib/api/bff.ts`). Komponen klien memakai `apiFetch` (`src/lib/api/client.ts`).
+- `src/proxy.ts` melindungi `/admin` (tanpa cookie → `/admin/login`); `AdminShell` memeriksa sesi lewat `/api/auth/me`.
+
+## Panel admin
+
+- Login: mode API `admin@pnb.ac.id` / `password` (seeder API); mode dummy `admin@contoh.ac.id` / `admin123`. Sesi lewat `useSesi`, `login`, `logout` di `src/lib/admin/use-sesi.ts`.
+- Setiap halaman CRUD memakai `ResourceManager` (daftar + cari + paginasi + dialog form + konfirmasi hapus). Form ditulis sebagai fungsi `renderForm`, bukan komponen di dalam komponen (agar input tidak kehilangan fokus). `onCreate`/`onUpdate`/`onRemove` boleh async; galat validasi 422 dari API tampil di field-nya.
+- Data admin lewat `useCrudStore` / `usePersistedState` (`src/lib/admin/use-crud-store.ts`): mode API memuat dari `/api/admin/<entity>` dan menyimpan ke API (file dikirim multipart; `FileInput` mencatat File asli di `file-registry`); mode dummy menyimpan di localStorage.
 
 ## Aturan penamaan
 

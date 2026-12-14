@@ -55,10 +55,14 @@ export function KontenEditor({ initial }: { initial: KontenProfil }) {
                 <div className="flex justify-end">
                   <Button
                     disabled={!berubah}
-                    onClick={() => {
-                      simpan({ ...value, [b.key]: isi });
-                      setDraft((d) => ({ ...d, [b.key]: undefined }));
-                      setPesan(`${b.judul} disimpan.`);
+                    onClick={async () => {
+                      try {
+                        await simpan({ ...value, [b.key]: isi });
+                        setDraft((d) => ({ ...d, [b.key]: undefined }));
+                        setPesan(`${b.judul} disimpan.`);
+                      } catch (e) {
+                        setPesan(`Gagal menyimpan ${b.judul}: ${(e as Error).message}`);
+                      }
                     }}
                   >
                     <Save data-icon="inline-start" aria-hidden /> Simpan {b.judul}

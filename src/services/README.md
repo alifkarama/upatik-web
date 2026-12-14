@@ -1,9 +1,11 @@
 # Lapisan API (services)
 
-Semua data untuk halaman lewat fungsi di folder ini. Saat ini fungsi membaca dummy data dari
-`src/data/dummy/`. Pada Fase 10–11, isi fungsi diganti dengan pemanggilan endpoint Laravel;
-nama fungsi, parameter, dan tipe kembalian (lihat `src/types/`) tidak berubah, sehingga
-komponen tidak perlu diubah.
+Semua data untuk halaman lewat fungsi di folder ini. Nama fungsi, parameter, dan tipe kembalian
+(lihat `src/types/`) sama untuk kedua sumber data, sehingga komponen tidak perlu tahu sumbernya:
 
-Panel admin memakai data awal dari services, lalu menyimpan perubahan di browser
-(`src/lib/admin/use-crud-store.ts`). Bagian itu juga diganti pemanggilan API di Fase 11.
+- **Mode API (bawaan):** memanggil Laravel lewat `src/lib/api/server.ts` (kontrak di
+  `upatik-api/docs/api.md`). Hanya boleh dipanggil dari Server Component / server.
+- **Mode dummy (`NEXT_PUBLIC_USE_DUMMY=true`):** membaca `src/data/dummy/`.
+
+Panel admin memakai data awal dari services, lalu memuat dan menyimpan lewat
+`src/lib/admin/use-crud-store.ts` (API atau localStorage sesuai mode).
