@@ -40,3 +40,18 @@ Buka http://localhost:3000. Panel admin ada di http://localhost:3000/admin.
 | `npm run typecheck` | Pemeriksaan TypeScript                    |
 
 Variabel lingkungan opsional: `NEXT_PUBLIC_SITE_URL` (URL situs untuk sitemap dan metadata).
+
+## Tampilan berantakan setelah `git pull`?
+
+Gejalanya: font serif, warna hitam-putih, konten menempel ke tepi kiri. Penyebabnya cache
+build lama di folder `.next` yang masih memakai CSS versi sebelumnya. Hentikan `npm run dev`
+(Ctrl+C), lalu:
+
+```bash
+git status            # pastikan tidak ada perubahan lokal di src/app/globals.css
+rmdir /s /q .next     # Windows (CMD). PowerShell: Remove-Item -Recurse -Force .next ; Git Bash: rm -rf .next
+npm install
+npm run dev
+```
+
+Lalu muat ulang browser dengan Ctrl+Shift+R.
