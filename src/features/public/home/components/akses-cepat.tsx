@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { EmptyState } from "@/components/common/empty-state";
 import { SistemLogo } from "@/features/public/sistem/components/sistem-logo";
+import { deskripsiSingkat } from "@/lib/format";
 import type { Sistem } from "@/types/sistem";
 
 import { SectionHeading } from "./section-heading";
@@ -34,7 +35,12 @@ export function AksesCepat({ items }: { items: Sistem[] }) {
                   sistem={s}
                   className="size-14 rounded-2xl bg-gradient-to-br from-secondary to-accent text-primary transition-colors group-hover:from-primary group-hover:to-brand group-hover:text-primary-foreground"
                 />
-                <span className="text-sm leading-snug font-semibold">{s.nama}</span>
+                <span>
+                  <span className="block text-sm leading-snug font-semibold">{s.nama}</span>
+                  <span className="mt-1 line-clamp-2 block text-xs leading-snug text-muted-foreground">
+                    {deskripsiSingkat(s.deskripsi)}
+                  </span>
+                </span>
                 <ArrowUpRight
                   className="absolute top-3 right-3 size-4 text-muted-foreground transition-colors group-hover:text-primary"
                   aria-hidden

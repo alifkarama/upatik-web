@@ -2,7 +2,6 @@ import Link from "next/link";
 import { CalendarClock, ExternalLink, Mail } from "lucide-react";
 
 import { AvatarPegawai } from "@/components/common/avatar-pegawai";
-import { StatusKelolaBadge } from "@/components/common/status-kelola-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LABEL_KATEGORI_SISTEM } from "@/lib/config/label";
@@ -14,50 +13,54 @@ import type { Sistem } from "@/types/sistem";
 
 import { SistemLogo } from "./sistem-logo";
 
+/** Isi judul halaman detail sistem: logo, kategori, dan tombol utama "Buka ...". */
+export function SistemDetailAksi({ sistem }: { sistem: Sistem }) {
+  return (
+    <div className="mt-6 flex flex-wrap items-center gap-4">
+      <SistemLogo sistem={sistem} className="size-12 bg-card" />
+      <span className="text-sm font-medium text-muted-foreground">
+        Kategori {LABEL_KATEGORI_SISTEM[sistem.kategori]}
+      </span>
+      {sistem.url_akses ? (
+        <a
+          href={sistem.url_akses}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(buttonVariants({ size: "xl" }), "w-full sm:ml-auto sm:w-auto")}
+        >
+          Buka {sistem.nama} <ExternalLink data-icon="inline-end" aria-hidden />
+          <span className="sr-only">(membuka tab baru)</span>
+        </a>
+      ) : (
+        <p className="text-sm text-muted-foreground sm:ml-auto">
+          Sistem ini tidak memiliki tautan akses publik.
+        </p>
+      )}
+    </div>
+  );
+}
+
 export function SistemDetail({ sistem, pic }: { sistem: Sistem; pic: Pegawai | null }) {
   const status = STATUS_KELOLA[sistem.status_kelola];
+  const StatusIcon = status.icon;
+  const bukanUpatik = sistem.status_kelola === "bukan_tanggung_jawab_upatik";
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
+    <div className={cn("grid gap-8", pic && "lg:grid-cols-[1fr_20rem]")}>
       <div className="space-y-6">
-        <div className="flex items-center gap-4">
-          <SistemLogo sistem={sistem} className="size-16" />
-          <div>
-            <p className="text-sm text-muted-foreground">
-              {LABEL_KATEGORI_SISTEM[sistem.kategori]}
-            </p>
-            <StatusKelolaBadge status={sistem.status_kelola} className="mt-1" />
-          </div>
-        </div>
-        <p className="max-w-prose text-lg leading-relaxed">{sistem.deskripsi}</p>
-
         <div
           className={cn(
-            "rounded-xl border p-4",
+            "flex gap-3 rounded-2xl border p-5",
             sistem.status_kelola === "dikelola_upatik" && "border-success/30 bg-success-soft",
             sistem.status_kelola === "dikelola_bersama" && "border-info/30 bg-info-soft",
-            sistem.status_kelola === "bukan_tanggung_jawab_upatik" &&
-              "border-warning/30 bg-warning-soft",
+            bukanUpatik && "border-warning/30 bg-warning-soft",
           )}
         >
-          <p className="font-semibold">Status kelola: {status.label}</p>
-          <p className="mt-1 text-sm">{status.deskripsi}</p>
+          <StatusIcon className="mt-0.5 size-5 shrink-0" aria-hidden />
+          <div>
+            <p className="font-semibold">Status kelola: {status.label}</p>
+            <p className="mt-1 text-sm">{status.deskripsi}</p>
+          </div>
         </div>
-
-        {sistem.url_akses ? (
-          <a
-            href={sistem.url_akses}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonVariants({ size: "xl" })}
-          >
-            Buka {sistem.nama} <ExternalLink data-icon="inline-end" aria-hidden />
-            <span className="sr-only">(membuka tab baru)</span>
-          </a>
-        ) : (
-          <p className="text-sm text-muted-foreground">
-            Sistem ini tidak memiliki tautan akses publik.
-          </p>
-        )}
 
         <p className="flex items-center gap-2 text-sm text-muted-foreground">
           <CalendarClock className="size-4" aria-hidden /> Data diperbarui{" "}
@@ -65,13 +68,13 @@ export function SistemDetail({ sistem, pic }: { sistem: Sistem; pic: Pegawai | n
         </p>
       </div>
 
-      <aside>
-        <Card>
-          <CardHeader>
-            <CardTitle>Penanggung jawab (PIC)</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {pic ? (
+      {pic && (
+        <aside>
+          <Card>
+            <CardHeader>
+              <CardTitle>Penanggung jawab (PIC)</CardTitle>
+            </CardHeader>
+            <CardContent>
               <div className="flex items-center gap-3">
                 <AvatarPegawai nama={pic.nama} foto={pic.foto} className="size-12 text-sm" />
                 <div className="min-w-0">
@@ -92,16 +95,10 @@ export function SistemDetail({ sistem, pic }: { sistem: Sistem; pic: Pegawai | n
                   )}
                 </div>
               </div>
-            ) : (
-              <p className="text-sm text-muted-foreground">
-                {sistem.status_kelola === "bukan_tanggung_jawab_upatik"
-                  ? "Sistem ini dikelola unit lain. Hubungi unit pemilik sistem."
-                  : "PIC belum ditentukan."}
-              </p>
-            )}
-          </CardContent>
-        </Card>
-      </aside>
+            </CardContent>
+          </Card>
+        </aside>
+      )}
     </div>
   );
 }

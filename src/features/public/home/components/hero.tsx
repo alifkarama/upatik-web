@@ -4,6 +4,7 @@ import { ArrowRight, ExternalLink, Sparkles } from "lucide-react";
 import { StatusKelolaBadge } from "@/components/common/status-kelola-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { SistemLogo } from "@/features/public/sistem/components/sistem-logo";
+import { deskripsiSingkat } from "@/lib/format";
 import { PERMOHONAN_ONLINE_URL } from "@/lib/config/site";
 import { cn } from "@/lib/utils";
 import type { Sistem } from "@/types/sistem";
@@ -46,15 +47,21 @@ export function Hero({ sistem }: { sistem: Sistem[] }) {
             Temukan sistem informasi kampus beserta pengelolanya, kenali layanan dan tim UPA TIK,
             serta unduh dokumen resmi TIK di satu tempat.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="/sistem" className={buttonVariants({ size: "xl", variant: "highlight" })}>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link
+              href="/sistem"
+              className={cn(
+                buttonVariants({ size: "xl", variant: "highlight" }),
+                "w-full sm:w-auto",
+              )}
+            >
               Katalog sistem <ArrowRight data-icon="inline-end" aria-hidden />
             </Link>
             <Link
               href="/layanan"
               className={cn(
                 buttonVariants({ size: "xl", variant: "outline" }),
-                "border-ink-foreground/25 bg-ink-foreground/5 text-ink-foreground backdrop-blur hover:bg-ink-foreground/15 hover:text-ink-foreground",
+                "w-full border-ink-foreground/25 bg-ink-foreground/5 text-ink-foreground backdrop-blur hover:bg-ink-foreground/15 hover:text-ink-foreground sm:w-auto",
               )}
             >
               Layanan kami
@@ -65,7 +72,7 @@ export function Hero({ sistem }: { sistem: Sistem[] }) {
               rel="noopener noreferrer"
               className={cn(
                 buttonVariants({ size: "xl", variant: "outline" }),
-                "border-ink-foreground/25 bg-ink-foreground/5 text-ink-foreground backdrop-blur hover:bg-ink-foreground/15 hover:text-ink-foreground",
+                "w-full border-ink-foreground/25 bg-ink-foreground/5 text-ink-foreground backdrop-blur hover:bg-ink-foreground/15 hover:text-ink-foreground sm:w-auto",
               )}
             >
               Permohonan online <ExternalLink data-icon="inline-end" aria-hidden />
@@ -91,7 +98,7 @@ export function Hero({ sistem }: { sistem: Sistem[] }) {
                   <span className="min-w-0">
                     <span className="block font-semibold">{s.nama}</span>
                     <span className="line-clamp-1 text-xs text-muted-foreground">
-                      {s.deskripsi}
+                      {deskripsiSingkat(s.deskripsi)}
                     </span>
                   </span>
                 </Link>

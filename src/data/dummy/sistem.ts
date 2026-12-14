@@ -10,7 +10,7 @@ export const sistemDummy: Sistem[] = [
     id: 1,
     slug: "sion",
     nama: "SION",
-    deskripsi: "SION (Sistem Informasi Online) Politeknik Negeri Bali.",
+    deskripsi: "Sistem Informasi Online Politeknik Negeri Bali.",
     kategori: "akademik",
     status_kelola: "dikelola_upatik",
     pic_id: null,

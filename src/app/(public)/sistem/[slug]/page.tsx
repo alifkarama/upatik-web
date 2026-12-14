@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { PageHeader } from "@/components/layout/page-header";
-import { SistemDetail } from "@/features/public/sistem/components/sistem-detail";
+import { SistemDetail, SistemDetailAksi } from "@/features/public/sistem/components/sistem-detail";
 import { getPegawaiById } from "@/services/pegawai";
 import { getSistemBySlug, getSistemList } from "@/services/sistem";
 
@@ -27,8 +27,11 @@ export default async function SistemDetailPage({ params }: PageProps<"/sistem/[s
     <>
       <PageHeader
         title={sistem.nama}
+        description={sistem.deskripsi}
         breadcrumb={[{ label: "Sistem", href: "/sistem" }, { label: sistem.nama }]}
-      />
+      >
+        <SistemDetailAksi sistem={sistem} />
+      </PageHeader>
       <div className="container-page section-y">
         <SistemDetail sistem={sistem} pic={pic} />
       </div>

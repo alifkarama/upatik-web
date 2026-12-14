@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { IKON_KATEGORI_SISTEM } from "@/lib/config/ikon-sistem";
+import { IKON_KATEGORI_SISTEM, IKON_SISTEM_KHUSUS } from "@/lib/config/ikon-sistem";
 import { cn } from "@/lib/utils";
 import type { Sistem } from "@/types/sistem";
 
@@ -8,10 +8,11 @@ export function SistemLogo({
   sistem,
   className,
 }: {
-  sistem: Pick<Sistem, "nama" | "logo" | "kategori">;
+  sistem: Pick<Sistem, "nama" | "logo" | "kategori"> & { slug?: string };
   className?: string;
 }) {
-  const Icon = IKON_KATEGORI_SISTEM[sistem.kategori];
+  const Icon =
+    (sistem.slug && IKON_SISTEM_KHUSUS[sistem.slug]) || IKON_KATEGORI_SISTEM[sistem.kategori];
   return (
     <div
       className={cn(
