@@ -16,7 +16,10 @@ export function FilterChips({
 }) {
   const semua = [{ value: "", label: "Semua" }, ...options];
   return (
-    <nav aria-label={label} className="-mx-1 flex flex-wrap gap-2 px-1">
+    <nav
+      aria-label={label}
+      className="-mx-1 flex min-w-0 gap-2 overflow-x-auto px-1 py-0.5 sm:flex-wrap sm:overflow-visible"
+    >
       {semua.map((o) => {
         const isAktif = (aktif ?? "") === o.value;
         return (
@@ -25,7 +28,7 @@ export function FilterChips({
             href={buatHref(o.value || undefined)}
             aria-current={isAktif ? "true" : undefined}
             className={cn(
-              "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+              "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
               isAktif
                 ? "border-primary bg-primary text-primary-foreground"
                 : "bg-background hover:bg-accent hover:text-accent-foreground",
@@ -33,7 +36,12 @@ export function FilterChips({
           >
             {o.label}
             {o.jumlah !== undefined && (
-              <span className={cn("text-xs", isAktif ? "opacity-80" : "text-muted-foreground")}>
+              <span
+                className={cn(
+                  "grid h-5 min-w-5 place-items-center rounded-full px-1.5 text-xs tabular-nums",
+                  isAktif ? "bg-primary-foreground/20" : "bg-muted text-muted-foreground",
+                )}
+              >
                 {o.jumlah}
               </span>
             )}
