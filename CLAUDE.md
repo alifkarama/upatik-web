@@ -75,13 +75,20 @@ src/
 │       └── pengaturan/components/
 ├── components/
 │   ├── ui/                           # komponen shadcn (hasil `shadcn add`, boleh disesuaikan)
-│   └── layout/                       # dipakai lintas fitur: header, footer, breadcrumb, sidebar admin
+│   ├── layout/                       # header, footer, logo, page-header (judul + breadcrumb)
+│   ├── common/                       # dipakai lintas fitur: empty-state, pagination-nav, search-box,
+│   │                                 # filter-chips, rich-text, avatar-pegawai, status-kelola-badge
+│   └── admin/                        # kerangka admin: shell (guard), sidebar, topbar, resource-manager
+│                                     # (CRUD seragam), form-field, slug-field, file-input, rich-text-editor
 ├── services/                         # lapisan API per entity: pegawai.ts, sistem.ts, ... (dummy → Laravel)
 ├── data/dummy/                       # dummy data per entity: pegawai.ts, sistem.ts, ...
 ├── types/                            # tipe entity = kontrak API: pegawai.ts, sistem.ts, ...
 └── lib/
     ├── utils.ts                      # cn()
-    └── config/design-tokens.ts       # nilai desain yang dipakai di TypeScript
+    ├── format.ts                     # tanggal, ukuran file, slugify, inisial, teks polos
+    ├── paginate.ts, url.ts           # paginasi/pencarian dummy, penyusun query string
+    ├── admin/                        # mock-auth, use-sesi, use-crud-store (state CRUD di browser)
+    └── config/                       # design-tokens, label enum, navigasi, status-kelola, site
 ```
 
 Isi folder fitur bila perlu: `components/`, `hooks/`, `utils.ts`. File yang hanya dipakai satu fitur tetap di folder fitur itu; yang dipakai lebih dari satu fitur pindah ke `components/` atau `lib/`. Satu file per entity di `types/`, `services/`, dan `data/dummy/`, dengan nama file sama (contoh `types/sistem.ts`, `services/sistem.ts`, `data/dummy/sistem.ts`).
@@ -114,7 +121,18 @@ Alur data: `app/**/page.tsx` → `services/*` → `data/dummy/*` (nanti: endpoin
 | `/admin/pengguna`                  | `features/admin/pengguna`                                                |
 | `/admin/pengaturan`                | `features/admin/pengaturan`                                              |
 
+Route admin memakai route group: `app/admin/(auth)/login` (tanpa sidebar) dan `app/admin/(panel)/*` (dilindungi `AdminShell`).
+
+`status-kelola-badge.tsx` ada di `components/common/` (bukan `features/public/sistem/` seperti di bagian 7) karena dipakai juga oleh beranda, detail pegawai, dan admin.
+
 Catatan: bagian 7 rancangan tidak mencantumkan `features/admin/faq`, tetapi sitemap admin (bagian 6) punya `/admin/faq`, jadi foldernya ditambahkan. Tidak ada folder untuk `/admin/struktur` atau `/admin/pengajuan`.
+
+## Panel admin (mock, Fase 7–9)
+
+- Login contoh: `admin@contoh.ac.id` / `admin123` (`src/lib/admin/mock-auth.ts`). Sesi di localStorage.
+- Setiap halaman CRUD memakai `ResourceManager` (daftar + cari + paginasi + dialog form + konfirmasi hapus). Form ditulis sebagai fungsi `renderForm`, bukan komponen di dalam komponen (agar input tidak kehilangan fokus).
+- Data admin: nilai awal dari services, perubahan disimpan di localStorage lewat `useCrudStore` / `usePersistedState`. Halaman publik belum membaca perubahan ini; itu terjadi setelah integrasi Laravel.
+- Fase 11: ganti `mock-auth` dengan login Laravel dan `use-crud-store` dengan pemanggilan API; komponen tidak berubah.
 
 ## Aturan penamaan
 

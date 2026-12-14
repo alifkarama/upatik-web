@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu } from "lucide-react";
@@ -24,6 +25,8 @@ const linkClass = (aktif: boolean) =>
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const [menuBuka, setMenuBuka] = useState(false);
+  const tutup = () => setMenuBuka(false);
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80">
@@ -78,7 +81,7 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <Sheet>
+        <Sheet open={menuBuka} onOpenChange={setMenuBuka}>
           <SheetTrigger
             render={
               <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Buka menu" />
@@ -104,6 +107,7 @@ export function SiteHeader() {
                             <li key={child.href}>
                               <Link
                                 href={child.href}
+                                onClick={tutup}
                                 className={cn(linkClass(pathname === child.href), "w-full")}
                               >
                                 {child.label}
@@ -115,6 +119,7 @@ export function SiteHeader() {
                     ) : (
                       <Link
                         href={item.href}
+                        onClick={tutup}
                         className={cn(linkClass(isAktif(pathname, item.href)), "w-full")}
                       >
                         {item.label}

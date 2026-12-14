@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Website UPA TIK Politeknik Negeri Bali
 
-## Getting Started
+Situs profil dan informasi UPA TIK PNB: profil unit, direktori pegawai, katalog sistem informasi
+kampus beserta status pengelolaannya, pusat unduhan dokumen, berita/pengumuman, FAQ, dan kontak.
+Konten dikelola lewat panel admin.
 
-First, run the development server:
+Rancangan lengkap: [`docs/rancangan-final.md`](docs/rancangan-final.md). Konvensi kode:
+[`CLAUDE.md`](CLAUDE.md).
+
+## Menjalankan
+
+Butuh Node.js 20.9 atau lebih baru.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka http://localhost:3000. Panel admin ada di http://localhost:3000/admin.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Status saat ini: frontend dengan dummy data (Fase 1–9)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Semua halaman publik dan admin sudah ada, memakai **dummy data** dari `src/data/dummy/`
+  melalui lapisan `src/services/`.
+- **Login admin masih contoh (mock):** email `admin@contoh.ac.id`, kata sandi `admin123`.
+- Perubahan di panel admin **disimpan di browser** (localStorage) dan belum memengaruhi
+  halaman publik. Menu akun → "Kembalikan data contoh" mengembalikan data awal.
+- Upload file (foto, logo, dokumen) dibaca di browser saja; belum ke MinIO.
+- Laravel REST API + MySQL + MinIO dikerjakan di Fase 10–11.
 
-## Learn More
+## Perintah
 
-To learn more about Next.js, take a look at the following resources:
+| Perintah            | Fungsi                                    |
+| ------------------- | ----------------------------------------- |
+| `npm run dev`       | Server pengembangan                       |
+| `npm run build`     | Build produksi                            |
+| `npm run start`     | Menjalankan hasil build                   |
+| `npm run lint`      | ESLint                                    |
+| `npm run format`    | Prettier (termasuk urutan class Tailwind) |
+| `npm run typecheck` | Pemeriksaan TypeScript                    |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Variabel lingkungan opsional: `NEXT_PUBLIC_SITE_URL` (URL situs untuk sitemap dan metadata).
