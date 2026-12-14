@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { RichText } from "@/components/common/rich-text";
 import { PageHeader } from "@/components/layout/page-header";
 import { PegawaiDirectory } from "@/features/public/profil/components/pegawai-directory";
-import { ProfilSection } from "@/features/public/profil/components/profil-section";
+import { ProfilKartuTeks, ProfilSection } from "@/features/public/profil/components/profil-section";
 import { ProfilSectionNav } from "@/features/public/profil/components/profil-section-nav";
 import { StrukturChart } from "@/features/public/profil/components/struktur-chart";
 import { PROFIL_SECTIONS } from "@/features/public/profil/sections";
@@ -35,10 +35,14 @@ export default async function ProfilPage() {
       <ProfilSectionNav sections={PROFIL_SECTIONS} />
 
       <ProfilSection id="visi-misi" eyebrow="Tentang kami" title="Visi dan Misi">
-        <RichText html={visiMisi} className="max-w-3xl" />
+        <ProfilKartuTeks>
+          <RichText html={visiMisi} className="max-w-none" />
+        </ProfilKartuTeks>
       </ProfilSection>
       <ProfilSection id="tupoksi" eyebrow="Peran" title="Tugas Pokok dan Fungsi" muted>
-        <RichText html={tupoksi} className="max-w-3xl" />
+        <ProfilKartuTeks>
+          <RichText html={tupoksi} className="max-w-none" />
+        </ProfilKartuTeks>
       </ProfilSection>
       <ProfilSection
         id="struktur-organisasi"
@@ -58,7 +62,9 @@ export default async function ProfilPage() {
         <PegawaiDirectory items={pegawai} sistem={sistem} />
       </ProfilSection>
       <ProfilSection id="maklumat-pelayanan" eyebrow="Komitmen" title="Maklumat Pelayanan">
-        <RichText html={maklumat} className="max-w-3xl" />
+        <ProfilKartuTeks>
+          <RichText html={maklumat} className="max-w-none" />
+        </ProfilKartuTeks>
       </ProfilSection>
     </>
   );

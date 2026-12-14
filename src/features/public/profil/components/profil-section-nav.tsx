@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -11,6 +11,18 @@ export function ProfilSectionNav({
   sections: readonly { id: string; label: string }[];
 }) {
   const [aktif, setAktif] = useState<string>(sections[0]?.id ?? "");
+  const daftarRef = useRef<HTMLUListElement>(null);
+
+  // Di layar sempit, geser deretan tombol agar bagian aktif selalu terlihat.
+  useEffect(() => {
+    const ul = daftarRef.current;
+    const el = ul?.querySelector<HTMLElement>(`a[href="#${aktif}"]`);
+    if (!ul || !el) return;
+    ul.scrollTo({
+      left: el.offsetLeft - (ul.clientWidth - el.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [aktif]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -33,7 +45,10 @@ export function ProfilSectionNav({
       aria-label="Bagian halaman profil"
       className="sticky top-18 z-40 border-b bg-background/90 backdrop-blur-lg supports-backdrop-filter:bg-background/75"
     >
-      <ul className="container-page flex gap-1 overflow-x-auto py-2.5">
+      <ul
+        ref={daftarRef}
+        className="container-page flex gap-1 overflow-x-auto py-2.5 lg:justify-center"
+      >
         {sections.map((s) => (
           <li key={s.id} className="shrink-0">
             <a
