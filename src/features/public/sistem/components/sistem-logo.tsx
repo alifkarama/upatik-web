@@ -15,7 +15,7 @@ export function SistemLogo({
   return (
     <div
       className={cn(
-        "relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-lg bg-secondary text-secondary-foreground",
+        "relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-secondary text-secondary-foreground",
         className,
       )}
     >

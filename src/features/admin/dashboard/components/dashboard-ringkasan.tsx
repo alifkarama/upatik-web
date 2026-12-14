@@ -73,7 +73,7 @@ export function DashboardRingkasan(props: {
                 <Icon className="size-5" aria-hidden />
               </span>
               <span>
-                <span className="block font-mono text-2xl font-semibold tabular-nums">{nilai}</span>
+                <span className="block text-2xl font-bold tabular-nums">{nilai}</span>
                 <span className="block text-sm text-muted-foreground">{label}</span>
               </span>
             </Link>

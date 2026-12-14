@@ -12,15 +12,15 @@ export function SiteFooter({ setting }: { setting: SiteSetting }) {
   ].filter((s) => s.url);
 
   return (
-    <footer className="mt-auto bg-primary text-primary-foreground grid-on-primary">
-      <div className="container-page grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-4">
-        <div className="space-y-4 lg:col-span-2">
+    <footer className="mt-auto bg-aurora text-ink-foreground">
+      <div className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
+        <div className="space-y-5 md:col-span-2 lg:col-span-1">
           <Logo inverse />
-          <p className="max-w-md text-sm text-primary-foreground/80">
+          <p className="max-w-md text-sm text-ink-foreground/75">
             Unit Pelaksana Akademik Teknologi Informasi dan Komunikasi. Pusat informasi profil,
             katalog sistem informasi kampus, dan dokumen resmi TIK.
           </p>
-          <ul className="space-y-2 text-sm text-primary-foreground/90">
+          <ul className="space-y-2.5 text-sm text-ink-foreground/85">
             <li className="flex gap-2">
               <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden /> {setting.alamat}
             </li>
@@ -40,13 +40,13 @@ export function SiteFooter({ setting }: { setting: SiteSetting }) {
         </div>
 
         <nav aria-label="Tautan footer">
-          <h2 className="text-sm font-semibold">Jelajahi</h2>
-          <ul className="mt-4 grid grid-cols-2 gap-2 text-sm text-primary-foreground/80 md:grid-cols-1">
+          <h2 className="text-eyebrow text-highlight">Jelajahi</h2>
+          <ul className="mt-4 grid grid-cols-2 gap-2 text-sm text-ink-foreground/75 md:grid-cols-1">
             {NAV_PUBLIK.filter((n) => n.href !== "/").map((n) => (
               <li key={n.href}>
                 <Link
                   href={n.href}
-                  className="underline-offset-4 hover:text-primary-foreground hover:underline"
+                  className="underline-offset-4 hover:text-ink-foreground hover:underline"
                 >
                   {n.label}
                 </Link>
@@ -56,15 +56,15 @@ export function SiteFooter({ setting }: { setting: SiteSetting }) {
         </nav>
 
         <div>
-          <h2 className="text-sm font-semibold">Media Sosial Resmi</h2>
-          <ul className="mt-4 space-y-2 text-sm text-primary-foreground/80">
+          <h2 className="text-eyebrow text-highlight">Media Sosial Resmi</h2>
+          <ul className="mt-4 space-y-2 text-sm text-ink-foreground/75">
             {sosmed.map((s) => (
               <li key={s.nama}>
                 <a
                   href={s.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline-offset-4 hover:text-primary-foreground hover:underline"
+                  className="underline-offset-4 hover:text-ink-foreground hover:underline"
                 >
                   {s.nama}
                 </a>
@@ -73,8 +73,8 @@ export function SiteFooter({ setting }: { setting: SiteSetting }) {
           </ul>
         </div>
       </div>
-      <div className="border-t border-primary-foreground/15">
-        <p className="container-page py-5 text-xs text-primary-foreground/70">
+      <div className="border-t border-ink-foreground/10">
+        <p className="container-page py-5 text-xs text-ink-foreground/60">
           © {new Date().getFullYear()} {setting.nama_situs}. Hak cipta dilindungi.
         </p>
       </div>

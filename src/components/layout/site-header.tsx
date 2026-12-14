@@ -19,8 +19,8 @@ import { cn } from "@/lib/utils";
 
 const linkClass = (aktif: boolean) =>
   cn(
-    "inline-flex h-9 items-center gap-1 rounded-md px-3 text-sm font-medium transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
-    aktif ? "text-primary" : "text-foreground/80",
+    "inline-flex h-9 items-center gap-1 rounded-full px-3.5 text-sm font-semibold transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
+    aktif ? "bg-secondary text-secondary-foreground" : "text-foreground/75",
   );
 
 export function SiteHeader() {
@@ -29,14 +29,14 @@ export function SiteHeader() {
   const tutup = () => setMenuBuka(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80">
+    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-lg supports-backdrop-filter:bg-background/75">
       <a
         href="#konten-utama"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
       >
         Lewati ke konten utama
       </a>
-      <div className="container-page flex h-16 items-center justify-between gap-4">
+      <div className="container-page flex h-18 items-center justify-between gap-4">
         <Logo />
 
         <nav aria-label="Navigasi utama" className="hidden lg:block">

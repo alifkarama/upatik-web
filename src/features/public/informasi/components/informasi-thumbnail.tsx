@@ -16,14 +16,20 @@ export function InformasiThumbnail({
   return (
     <div
       className={cn(
-        "relative aspect-video overflow-hidden bg-gradient-to-br from-primary to-primary/70",
+        "relative aspect-video overflow-hidden bg-gradient-to-br from-primary via-brand to-highlight",
         className,
       )}
     >
       {informasi.thumbnail ? (
-        <Image src={informasi.thumbnail} alt="" fill className="object-cover" unoptimized />
+        <Image
+          src={informasi.thumbnail}
+          alt=""
+          fill
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          unoptimized
+        />
       ) : (
-        <div className="grid h-full place-items-center text-primary-foreground/70">
+        <div className="grid h-full place-items-center text-primary-foreground/80">
           <Icon className="size-10" aria-hidden />
         </div>
       )}
