@@ -1,6 +1,7 @@
 import { CheckCircle2, Info } from "lucide-react";
 
 import { EmptyState } from "@/components/common/empty-state";
+import { PERMOHONAN_ONLINE_URL } from "@/lib/config/site";
 import type { Layanan } from "@/types/layanan";
 
 export function LayananList({ items }: { items: Layanan[] }) {
@@ -20,8 +21,18 @@ export function LayananList({ items }: { items: Layanan[] }) {
       </ul>
       <p className="flex gap-3 rounded-2xl border border-info/30 bg-info-soft p-4 text-sm text-info-soft-foreground">
         <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-        Halaman ini bersifat informatif. Permohonan layanan dan laporan gangguan disampaikan melalui
-        helpdesk resmi UPA TIK.
+        <span>
+          Halaman ini bersifat informatif. Permohonan layanan diajukan melalui{" "}
+          <a
+            href={PERMOHONAN_ONLINE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium underline underline-offset-4"
+          >
+            Permohonan Online
+          </a>{" "}
+          dengan akun SION.
+        </span>
       </p>
     </div>
   );

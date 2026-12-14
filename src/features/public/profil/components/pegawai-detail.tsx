@@ -35,12 +35,17 @@ export function PegawaiDetail({
             <CardTitle>Kontak</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-sm">
-            <a
-              href={`mailto:${pegawai.email}`}
-              className="flex items-center gap-2 text-primary hover:underline"
-            >
-              <Mail className="size-4" aria-hidden /> {pegawai.email}
-            </a>
+            {pegawai.email && (
+              <a
+                href={`mailto:${pegawai.email}`}
+                className="flex items-center gap-2 text-primary hover:underline"
+              >
+                <Mail className="size-4" aria-hidden /> {pegawai.email}
+              </a>
+            )}
+            {!pegawai.email && !pegawai.no_telp && (
+              <p className="text-muted-foreground">Kontak belum tersedia.</p>
+            )}
             {pegawai.no_telp && (
               <p className="flex items-center gap-2">
                 <Phone className="size-4" aria-hidden /> {pegawai.no_telp}
@@ -72,6 +77,9 @@ export function PegawaiDetail({
         <h3 id="keahlian" className="text-h4">
           Bidang keahlian
         </h3>
+        {pegawai.bidang_keahlian.length === 0 && (
+          <p className="mt-3 text-sm text-muted-foreground">Belum diisi.</p>
+        )}
         <ul className="mt-3 flex flex-wrap gap-2">
           {pegawai.bidang_keahlian.map((k) => (
             <li key={k}>

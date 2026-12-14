@@ -26,6 +26,10 @@ function Baris({
 
 export function KontakInfo({ setting }: { setting: SiteSetting }) {
   const wa = setting.whatsapp.replace(/\D/g, "");
+  const sosmed = [
+    { nama: "Instagram", url: setting.instagram_url },
+    ...setting.media_sosial_lain,
+  ].filter((s) => s.url);
   return (
     <div className="grid gap-8 lg:grid-cols-2">
       <ul className="space-y-6">
@@ -52,14 +56,15 @@ export function KontakInfo({ setting }: { setting: SiteSetting }) {
             </a>
           </Baris>
         )}
-        <Baris icon={Clock} label="Jam layanan">
-          {setting.jam_kerja}
-        </Baris>
-        <Baris icon={Share2} label="Media sosial resmi">
-          <ul className="flex flex-wrap gap-x-4 gap-y-1">
-            {[{ nama: "Instagram", url: setting.instagram_url }, ...setting.media_sosial_lain]
-              .filter((s) => s.url)
-              .map((s) => (
+        {setting.jam_kerja && (
+          <Baris icon={Clock} label="Jam layanan">
+            {setting.jam_kerja}
+          </Baris>
+        )}
+        {sosmed.length > 0 && (
+          <Baris icon={Share2} label="Media sosial resmi">
+            <ul className="flex flex-wrap gap-x-4 gap-y-1">
+              {sosmed.map((s) => (
                 <li key={s.nama}>
                   <a
                     href={s.url}
@@ -71,8 +76,9 @@ export function KontakInfo({ setting }: { setting: SiteSetting }) {
                   </a>
                 </li>
               ))}
-          </ul>
-        </Baris>
+            </ul>
+          </Baris>
+        )}
       </ul>
       <div className="overflow-hidden rounded-xl border bg-muted">
         {setting.maps_embed ? (

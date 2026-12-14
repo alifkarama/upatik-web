@@ -15,7 +15,7 @@ export default async function KontakPage() {
     <>
       <PageHeader
         title="Kontak"
-        description="Hubungi UPA TIK melalui kanal resmi berikut. Permohonan layanan disampaikan melalui helpdesk resmi."
+        description="Hubungi UPA TIK melalui kanal resmi berikut. Permohonan layanan diajukan melalui Permohonan Online dengan akun SION."
         breadcrumb={[{ label: "Kontak" }]}
       />
       <div className="container-page section-y">

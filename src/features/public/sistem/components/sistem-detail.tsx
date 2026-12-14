@@ -82,12 +82,14 @@ export function SistemDetail({ sistem, pic }: { sistem: Sistem; pic: Pegawai | n
                     {pic.nama}
                   </Link>
                   <p className="text-sm text-muted-foreground">{pic.jabatan}</p>
-                  <a
-                    href={`mailto:${pic.email}`}
-                    className="mt-1 inline-flex items-center gap-1 text-sm text-primary hover:underline"
-                  >
-                    <Mail className="size-3.5" aria-hidden /> {pic.email}
-                  </a>
+                  {pic.email && (
+                    <a
+                      href={`mailto:${pic.email}`}
+                      className="mt-1 inline-flex items-center gap-1 text-sm text-primary hover:underline"
+                    >
+                      <Mail className="size-3.5" aria-hidden /> {pic.email}
+                    </a>
+                  )}
                 </div>
               </div>
             ) : (

@@ -17,8 +17,8 @@ export function SiteFooter({ setting }: { setting: SiteSetting }) {
         <div className="space-y-5 md:col-span-2 lg:col-span-1">
           <Logo inverse />
           <p className="max-w-md text-sm text-ink-foreground/75">
-            Unit Pelaksana Akademik Teknologi Informasi dan Komunikasi. Pusat informasi profil,
-            katalog sistem informasi kampus, dan dokumen resmi TIK.
+            Unit Penunjang Akademik Teknologi Informasi dan Komunikasi Politeknik Negeri Bali. Pusat
+            informasi profil, katalog sistem informasi kampus, dan dokumen resmi TIK.
           </p>
           <ul className="space-y-2.5 text-sm text-ink-foreground/85">
             <li className="flex gap-2">
@@ -33,9 +33,11 @@ export function SiteFooter({ setting }: { setting: SiteSetting }) {
             <li className="flex gap-2">
               <Phone className="mt-0.5 size-4 shrink-0" aria-hidden /> {setting.telepon}
             </li>
-            <li className="flex gap-2">
-              <Clock className="mt-0.5 size-4 shrink-0" aria-hidden /> {setting.jam_kerja}
-            </li>
+            {setting.jam_kerja && (
+              <li className="flex gap-2">
+                <Clock className="mt-0.5 size-4 shrink-0" aria-hidden /> {setting.jam_kerja}
+              </li>
+            )}
           </ul>
         </div>
 
@@ -55,23 +57,25 @@ export function SiteFooter({ setting }: { setting: SiteSetting }) {
           </ul>
         </nav>
 
-        <div>
-          <h2 className="text-eyebrow text-highlight">Media Sosial Resmi</h2>
-          <ul className="mt-4 space-y-2 text-sm text-ink-foreground/75">
-            {sosmed.map((s) => (
-              <li key={s.nama}>
-                <a
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline-offset-4 hover:text-ink-foreground hover:underline"
-                >
-                  {s.nama}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {sosmed.length > 0 && (
+          <div>
+            <h2 className="text-eyebrow text-highlight">Media Sosial Resmi</h2>
+            <ul className="mt-4 space-y-2 text-sm text-ink-foreground/75">
+              {sosmed.map((s) => (
+                <li key={s.nama}>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline-offset-4 hover:text-ink-foreground hover:underline"
+                  >
+                    {s.nama}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
       <div className="border-t border-ink-foreground/10">
         <p className="container-page py-5 text-xs text-ink-foreground/60">

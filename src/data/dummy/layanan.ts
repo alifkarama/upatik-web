@@ -1,47 +1,24 @@
 import type { Layanan } from "@/types/layanan";
 
-// DUMMY DATA.
+// Sumber: bagian "Pengembangan Sistem" di situs lama (upatik.pnb.ac.id), teks apa adanya.
 export const layananDummy: Layanan[] = [
   {
     id: 1,
-    slug: "pengelolaan-sistem-informasi",
-    nama: "Pengelolaan Sistem Informasi",
+    slug: "infrastruktur-dan-jaringan",
+    nama: "Infrastruktur & Jaringan",
     deskripsi:
-      "Pengembangan, pemeliharaan, dan integrasi sistem informasi kampus seperti SIAKAD dan E-Learning.",
+      "Pengelolaan dan pemeliharaan jaringan internet kampus, server, dan fasilitas lab komputer.",
   },
   {
     id: 2,
-    slug: "jaringan-dan-internet",
-    nama: "Jaringan dan Internet",
-    deskripsi:
-      "Penyediaan dan pemeliharaan jaringan kabel dan WiFi kampus, termasuk akses internet dan VPN.",
+    slug: "aplikasi-website",
+    nama: "Aplikasi Website",
+    deskripsi: "Pengembangan sistem informasi berbasis web untuk berbagai kebutuhan akademik.",
   },
   {
     id: 3,
-    slug: "akun-dan-email",
-    nama: "Akun dan Email Kampus",
-    deskripsi:
-      "Pengelolaan akun email kampus dan akun terpadu sivitas. Permohonan dilakukan lewat helpdesk resmi.",
-  },
-  {
-    id: 4,
-    slug: "data-center-dan-hosting",
-    nama: "Data Center dan Hosting",
-    deskripsi:
-      "Penyediaan server, virtual machine, dan hosting untuk sistem milik unit dan jurusan.",
-  },
-  {
-    id: 5,
-    slug: "lisensi-perangkat-lunak",
-    nama: "Lisensi Perangkat Lunak",
-    deskripsi:
-      "Pengadaan dan distribusi lisensi perangkat lunak untuk kebutuhan akademik dan administrasi.",
-  },
-  {
-    id: 6,
-    slug: "keamanan-informasi",
-    nama: "Keamanan Informasi",
-    deskripsi:
-      "Penyusunan kebijakan keamanan informasi, pemantauan insiden, dan edukasi keamanan bagi sivitas.",
+    slug: "aplikasi-mobile",
+    nama: "Aplikasi Mobile",
+    deskripsi: "Inovasi aplikasi berbasis Android dan Desktop untuk kemudahan akses informasi.",
   },
 ];

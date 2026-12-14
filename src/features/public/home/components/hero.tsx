@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, ExternalLink, Sparkles } from "lucide-react";
 
 import { StatusKelolaBadge } from "@/components/common/status-kelola-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { SistemLogo } from "@/features/public/sistem/components/sistem-logo";
+import { PERMOHONAN_ONLINE_URL } from "@/lib/config/site";
 import { cn } from "@/lib/utils";
 import type { Sistem } from "@/types/sistem";
 
@@ -58,6 +59,17 @@ export function Hero({ sistem }: { sistem: Sistem[] }) {
             >
               Layanan kami
             </Link>
+            <a
+              href={PERMOHONAN_ONLINE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                buttonVariants({ size: "xl", variant: "outline" }),
+                "border-ink-foreground/25 bg-ink-foreground/5 text-ink-foreground backdrop-blur hover:bg-ink-foreground/15 hover:text-ink-foreground",
+              )}
+            >
+              Permohonan online <ExternalLink data-icon="inline-end" aria-hidden />
+            </a>
           </div>
         </div>
 

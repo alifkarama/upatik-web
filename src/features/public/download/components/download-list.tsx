@@ -37,6 +37,8 @@ export function DownloadList({ items }: { items: Download[] }) {
           </div>
           <a
             href={d.file_url}
+            target="_blank"
+            rel="noopener noreferrer"
             download
             className={buttonVariants({
               variant: "outline",
