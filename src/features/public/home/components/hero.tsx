@@ -6,14 +6,11 @@ import { cn } from "@/lib/utils";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-primary text-primary-foreground">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-highlight/20 blur-3xl"
-      />
+    <section className="relative overflow-hidden bg-primary text-primary-foreground grid-on-primary">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid grid-fade" />
       <div className="relative container-page section-y">
-        <p className="text-sm font-semibold tracking-wide text-highlight uppercase">
-          Politeknik Negeri Bali
+        <p className="text-eyebrow text-highlight">
+          <span aria-hidden>{"// "}</span>Politeknik Negeri Bali
         </p>
         <h1 className="mt-3 max-w-3xl text-display">
           Unit Pelaksana Akademik Teknologi Informasi dan Komunikasi

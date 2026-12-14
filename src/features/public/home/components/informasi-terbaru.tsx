@@ -8,7 +8,8 @@ export function InformasiTerbaru({ items }: { items: Informasi[] }) {
     <section aria-labelledby="informasi-terbaru" className="container-page section-y">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h2 id="informasi-terbaru" className="text-h2">
+          <p className="text-eyebrow text-muted-foreground">03 / Kabar</p>
+          <h2 id="informasi-terbaru" className="mt-1 text-h2">
             Informasi Terbaru
           </h2>
           <p className="mt-2 text-muted-foreground">Berita dan pengumuman dari UPA TIK.</p>

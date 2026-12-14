@@ -9,7 +9,7 @@ import { SistemLogo } from "./sistem-logo";
 
 export function SistemCard({ sistem }: { sistem: Sistem }) {
   return (
-    <article className="group relative flex h-full flex-col rounded-xl border bg-card p-5 transition-shadow focus-within:ring-3 focus-within:ring-ring/50 hover:shadow-md">
+    <article className="group relative flex h-full flex-col rounded-lg border bg-card p-5 transition-colors focus-within:ring-3 focus-within:ring-ring/50 hover:border-primary/50 hover:bg-accent/40">
       <div className="flex items-start gap-3">
         <SistemLogo sistem={sistem} />
         <div className="min-w-0">
@@ -21,7 +21,7 @@ export function SistemCard({ sistem }: { sistem: Sistem }) {
               {sistem.nama}
             </Link>
           </h3>
-          <Badge variant="outline" className="mt-1">
+          <Badge variant="outline" className="mt-1 font-mono tracking-wide uppercase">
             {LABEL_KATEGORI_SISTEM[sistem.kategori]}
           </Badge>
         </div>

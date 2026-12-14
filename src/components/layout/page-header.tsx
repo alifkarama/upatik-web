@@ -29,8 +29,9 @@ export function PageHeader({
 }) {
   const crumbs: Crumb[] = [{ label: "Beranda", href: "/" }, ...breadcrumb];
   return (
-    <section className="border-b bg-secondary/60">
-      <div className="container-page py-10 md:py-14">
+    <section className="relative border-b bg-secondary/60">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid grid-fade" />
+      <div className="relative container-page py-10 md:py-14">
         <Breadcrumb>
           <BreadcrumbList>
             {crumbs.map((c, i) => {

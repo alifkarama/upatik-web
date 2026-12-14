@@ -12,7 +12,7 @@ export function SiteFooter({ setting }: { setting: SiteSetting }) {
   ].filter((s) => s.url);
 
   return (
-    <footer className="mt-auto bg-primary text-primary-foreground">
+    <footer className="mt-auto bg-primary text-primary-foreground grid-on-primary">
       <div className="container-page grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-4 lg:col-span-2">
           <Logo inverse />

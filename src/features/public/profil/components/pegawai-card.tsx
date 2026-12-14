@@ -8,7 +8,7 @@ export function PegawaiCard({ pegawai, className }: { pegawai: Pegawai; classNam
   return (
     <article
       className={cn(
-        "relative flex items-center gap-4 rounded-xl border bg-card p-4 transition-shadow focus-within:ring-3 focus-within:ring-ring/50 hover:shadow-md",
+        "relative flex items-center gap-4 rounded-lg border bg-card p-4 transition-colors focus-within:ring-3 focus-within:ring-ring/50 hover:border-primary/50 hover:bg-accent/40",
         className,
       )}
     >

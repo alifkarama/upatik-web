@@ -9,14 +9,14 @@ import { InformasiThumbnail } from "./informasi-thumbnail";
 
 export function InformasiCard({ informasi }: { informasi: Informasi }) {
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-shadow focus-within:ring-3 focus-within:ring-ring/50 hover:shadow-md">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border bg-card transition-colors focus-within:ring-3 focus-within:ring-ring/50 hover:border-primary/50 hover:bg-accent/40">
       <InformasiThumbnail informasi={informasi} />
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <Badge variant={informasi.tipe === "pengumuman" ? "highlight" : "secondary"}>
             {LABEL_TIPE_INFORMASI[informasi.tipe]}
           </Badge>
-          <time dateTime={informasi.tanggal_publish}>
+          <time dateTime={informasi.tanggal_publish} className="font-mono">
             {formatTanggal(informasi.tanggal_publish)}
           </time>
         </div>

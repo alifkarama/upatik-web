@@ -62,7 +62,8 @@ function NodeItem({ node, linkable }: { node: Node; linkable: boolean }) {
   const kelas = cn(
     "flex w-40 flex-col items-center rounded-xl border bg-card p-3 text-center outline-none",
     node.level === 1 && "border-primary/40 bg-secondary",
-    linkable && "transition-shadow hover:shadow-md focus-visible:ring-3 focus-visible:ring-ring/50",
+    linkable &&
+      "transition-colors hover:border-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50",
   );
   return (
     <li>

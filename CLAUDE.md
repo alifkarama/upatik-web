@@ -160,7 +160,8 @@ Nama domain memakai Bahasa Indonesia sesuai rancangan (pegawai, sistem, layanan,
 
 - Semua warna ada di `:root` dan `.dark` pada `src/app/globals.css`. Palet saat ini sementara; untuk warna resmi cukup ganti nilainya di sana.
 - Token tambahan selain bawaan shadcn: `highlight` (aksen kuning keemasan), `success`, `warning`, `info` (masing-masing punya `-soft` dan `-soft-foreground` untuk badge).
-- Font: Plus Jakarta Sans (`font-sans`, `font-heading`).
+- Font: Mona Sans (`font-sans`, `font-heading`) dan Geist Mono (`font-mono`) untuk angka, tanggal, dan label.
+- Gaya "kertas milimeter" (pola GitHub dari getdesign.md, hanya struktur): `container-page` punya garis kolom tipis di kiri-kanan (xl), latar `bg-grid` + `grid-fade` di hero dan judul halaman, `grid-on-primary` untuk garis di atas `bg-primary`, `text-eyebrow` (label mono di atas judul), radius kecil, tanpa bayangan. Kelompok kartu angka memakai grid `gap-px bg-border` agar dipisah garis rambut.
 - Tipografi: pakai utility `text-display`, `text-h1` sampai `text-h4`, `text-lead`, bukan ukuran acak.
 - Tata letak: `container-page` (lebar maks 1280px + padding samping) dan `section-y` (jarak antarbagian 56/72/96px).
 - Varian tambahan: Button `highlight` dan ukuran `xl`; Badge `success`, `warning`, `info`, `highlight`.

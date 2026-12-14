@@ -17,15 +17,16 @@ export function StatistikRingkas({ data }: { data: Statistik }) {
   ];
   return (
     <section aria-label="Statistik ringkas" className="container-page pt-14">
-      <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <p className="text-eyebrow text-muted-foreground">02 / Dalam angka</p>
+      <dl className="mt-4 grid gap-px overflow-hidden rounded-md border bg-border sm:grid-cols-2 lg:grid-cols-4">
         {items.map(({ label, nilai, icon: Icon }) => (
-          <div key={label} className="flex items-center gap-4 rounded-xl border bg-card p-5">
-            <div className="grid size-11 shrink-0 place-items-center rounded-lg bg-secondary text-secondary-foreground">
-              <Icon className="size-5" aria-hidden />
-            </div>
-            <div className="flex flex-col-reverse">
+          <div key={label} className="flex flex-col gap-6 bg-card p-5">
+            <Icon className="size-5 text-primary" aria-hidden />
+            <div className="flex flex-col-reverse gap-1">
               <dt className="text-sm text-muted-foreground">{label}</dt>
-              <dd className="text-2xl font-bold">{nilai}</dd>
+              <dd className="font-mono text-4xl font-semibold tracking-tight tabular-nums">
+                {String(nilai).padStart(2, "0")}
+              </dd>
             </div>
           </div>
         ))}

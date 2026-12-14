@@ -67,13 +67,13 @@ export function DashboardRingkasan(props: {
           <li key={label}>
             <Link
               href={href}
-              className="flex items-center gap-4 rounded-xl border bg-card p-5 transition-shadow outline-none hover:shadow-md focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="flex items-center gap-4 rounded-lg border bg-card p-5 transition-colors outline-none hover:border-primary/50 hover:bg-accent/40 focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               <span className="grid size-11 place-items-center rounded-lg bg-secondary text-secondary-foreground">
                 <Icon className="size-5" aria-hidden />
               </span>
               <span>
-                <span className="block text-2xl font-bold">{nilai}</span>
+                <span className="block font-mono text-2xl font-semibold tabular-nums">{nilai}</span>
                 <span className="block text-sm text-muted-foreground">{label}</span>
               </span>
             </Link>
