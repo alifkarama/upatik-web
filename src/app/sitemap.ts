@@ -7,11 +7,7 @@ import { getSistemList } from "@/services/sistem";
 
 const STATIS = [
   "/",
-  "/profil/visi-misi",
-  "/profil/tupoksi",
-  "/profil/struktur-organisasi",
-  "/profil/pegawai",
-  "/profil/maklumat-pelayanan",
+  "/profil",
   "/layanan",
   "/sistem",
   "/informasi",

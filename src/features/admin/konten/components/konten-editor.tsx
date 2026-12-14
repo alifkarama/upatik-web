@@ -11,9 +11,9 @@ import { usePersistedState } from "@/lib/admin/use-crud-store";
 import type { KontenProfil, KontenProfilKey } from "@/types/konten";
 
 const BAGIAN: { key: KontenProfilKey; judul: string; url: string }[] = [
-  { key: "visi_misi", judul: "Visi dan Misi", url: "/profil/visi-misi" },
-  { key: "tupoksi", judul: "Tugas Pokok dan Fungsi", url: "/profil/tupoksi" },
-  { key: "maklumat_pelayanan", judul: "Maklumat Pelayanan", url: "/profil/maklumat-pelayanan" },
+  { key: "visi_misi", judul: "Visi dan Misi", url: "/profil#visi-misi" },
+  { key: "tupoksi", judul: "Tugas Pokok dan Fungsi", url: "/profil#tupoksi" },
+  { key: "maklumat_pelayanan", judul: "Maklumat Pelayanan", url: "/profil#maklumat-pelayanan" },
 ];
 
 /** Edit konten profil (visi-misi, tupoksi, maklumat). Struktur organisasi diatur di Pegawai. */

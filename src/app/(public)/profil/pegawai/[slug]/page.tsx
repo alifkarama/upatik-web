@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 
 import { PageHeader } from "@/components/layout/page-header";
 import { PegawaiDetail } from "@/features/public/profil/components/pegawai-detail";
-import { ProfilShell } from "@/features/public/profil/components/profil-nav";
 import { getPegawaiById, getPegawaiBySlug, getPegawaiList } from "@/services/pegawai";
 import { getSistemByPic } from "@/services/sistem";
 
@@ -37,14 +36,14 @@ export default async function PegawaiDetailPage({ params }: PageProps<"/profil/p
       <PageHeader
         title="Detail Pegawai"
         breadcrumb={[
-          { label: "Profil" },
-          { label: "Direktori Pegawai", href: "/profil/pegawai" },
+          { label: "Profil", href: "/profil" },
+          { label: "Direktori Pegawai", href: "/profil#pegawai" },
           { label: pegawai.nama },
         ]}
       />
-      <ProfilShell aktif="/profil/pegawai">
+      <div className="container-page max-w-5xl section-y">
         <PegawaiDetail pegawai={pegawai} atasan={atasan} sistemPic={sistemPic} />
-      </ProfilShell>
+      </div>
     </>
   );
 }

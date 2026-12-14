@@ -13,10 +13,13 @@ export function PegawaiDetail({
   pegawai,
   atasan,
   sistemPic,
+  onPilihPegawai,
 }: {
   pegawai: Pegawai;
   atasan: Pegawai | null;
   sistemPic: Sistem[];
+  /** Bila diisi (mis. di modal), atasan dibuka di tempat alih-alih pindah halaman. */
+  onPilihPegawai?: (p: Pegawai) => void;
 }) {
   return (
     <div className="space-y-8">
@@ -58,7 +61,16 @@ export function PegawaiDetail({
             <CardTitle>Atasan langsung</CardTitle>
           </CardHeader>
           <CardContent className="text-sm">
-            {atasan ? (
+            {atasan && onPilihPegawai ? (
+              <button
+                type="button"
+                onClick={() => onPilihPegawai(atasan)}
+                className="text-left font-medium text-primary hover:underline"
+              >
+                {atasan.nama}
+                <span className="block font-normal text-muted-foreground">{atasan.jabatan}</span>
+              </button>
+            ) : atasan ? (
               <Link
                 href={`/profil/pegawai/${atasan.slug}`}
                 className="font-medium text-primary hover:underline"

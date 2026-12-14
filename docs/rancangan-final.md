@@ -72,13 +72,11 @@ Benchmark: website UPT TIK UTM, Undiksha, Unri, UBB, Unitri, UBT, UNG, dan Untir
 /
 └── Beranda                            → section "Akses Cepat" (Sistem dengan tampil_di_beranda = true)
 
-/profil
-├── /profil/visi-misi
-├── /profil/tupoksi
-├── /profil/struktur-organisasi        → org chart dari data Pegawai
-├── /profil/pegawai                    → direktori pegawai
-│   └── /profil/pegawai/[slug]         → detail pegawai
-└── /profil/maklumat-pelayanan
+/profil                                → satu halaman mengalir dengan navigasi bagian (anchor):
+│                                        #visi-misi, #tupoksi, #struktur-organisasi (org chart dari
+│                                        data Pegawai), #pegawai (direktori; detail di modal),
+│                                        #maklumat-pelayanan
+└── /profil/pegawai/[slug]             → detail pegawai (tautan langsung / SEO)
 
 /layanan                               → deskripsi layanan (informatif, tanpa form)
 
@@ -94,11 +92,14 @@ Benchmark: website UPT TIK UTM, Undiksha, Unri, UBB, Unitri, UBT, UNG, dan Untir
 
 Perubahan dari rancangan Agustus: route helpdesk, akun, WiFi, dan `/tiket/status` dihapus; `/informasi/pemeliharaan` dihapus; `/profil/pegawai` dan `/sistem` ditambahkan.
 
+Perubahan Desember 2026 (permintaan pemilik, mengikuti pola jti.pnb.ac.id/profile): submenu Profil dihapus. `/profil/visi-misi`, `/profil/tupoksi`, `/profil/struktur-organisasi`, `/profil/pegawai`, dan `/profil/maklumat-pelayanan` digabung menjadi bagian-bagian di `/profil`; URL lama dialihkan permanen (308) ke anchor yang sesuai lewat `redirects` di `next.config.ts`. Direktori pegawai berupa kartu yang membuka detail di modal.
+
 **Isi halaman publik**
 
 | Route                                | Isi                                                                                                        |
 | ------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
 | `/`                                  | Hero, grid Akses Cepat, statistik ringkas (jumlah sistem dan pegawai dari query), informasi terbaru        |
+| `/profil`                            | Visi-misi, tupoksi, struktur organisasi, direktori pegawai (detail di modal), maklumat pelayanan           |
 | `/profil/pegawai/[slug]`             | Foto, jabatan, bidang keahlian, atasan langsung, sistem yang menjadi tanggung jawabnya sebagai PIC, kontak |
 | `/sistem`                            | Katalog dengan filter kategori (termasuk `software_lisensi`) dan pencarian; badge status kelola            |
 | `/sistem/[slug]`                     | Deskripsi, status kelola, PIC, link akses                                                                  |

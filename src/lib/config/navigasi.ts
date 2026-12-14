@@ -7,17 +7,8 @@ export interface NavItem {
 // Navigasi utama situs publik (sitemap bagian 5).
 export const NAV_PUBLIK: NavItem[] = [
   { label: "Beranda", href: "/" },
-  {
-    label: "Profil",
-    href: "/profil/visi-misi",
-    children: [
-      { label: "Visi dan Misi", href: "/profil/visi-misi" },
-      { label: "Tugas Pokok dan Fungsi", href: "/profil/tupoksi" },
-      { label: "Struktur Organisasi", href: "/profil/struktur-organisasi" },
-      { label: "Direktori Pegawai", href: "/profil/pegawai" },
-      { label: "Maklumat Pelayanan", href: "/profil/maklumat-pelayanan" },
-    ],
-  },
+  // Profil = satu halaman mengalir dengan anchor (#visi-misi, #pegawai, ...), tanpa submenu.
+  { label: "Profil", href: "/profil" },
   { label: "Layanan", href: "/layanan" },
   { label: "Sistem", href: "/sistem" },
   { label: "Informasi", href: "/informasi" },

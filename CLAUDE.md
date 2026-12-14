@@ -55,7 +55,7 @@ src/
 ├── features/                         # komponen dan logika per fitur (bagian 7 rancangan)
 │   ├── public/
 │   │   ├── home/components/          # akses-cepat.tsx, statistik-ringkas.tsx
-│   │   ├── profil/components/        # struktur-chart.tsx, pegawai-list.tsx, pegawai-detail.tsx
+│   │   ├── profil/components/        # profil-section(-nav).tsx, struktur-chart.tsx, pegawai-directory.tsx (modal), pegawai-detail.tsx
 │   │   ├── layanan/components/
 │   │   ├── sistem/components/        # sistem-list.tsx, sistem-detail.tsx, status-kelola-badge.tsx
 │   │   ├── informasi/components/
@@ -97,16 +97,16 @@ Alur data: `app/**/page.tsx` → `services/*` → `data/dummy/*` (nanti: endpoin
 
 ### Peta route ke fitur
 
-| Route publik                                                                                                                                     | Folder fitur                |
-| ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- |
-| `/`                                                                                                                                              | `features/public/home`      |
-| `/profil/visi-misi`, `/profil/tupoksi`, `/profil/maklumat-pelayanan`, `/profil/struktur-organisasi`, `/profil/pegawai`, `/profil/pegawai/[slug]` | `features/public/profil`    |
-| `/layanan`                                                                                                                                       | `features/public/layanan`   |
-| `/sistem`, `/sistem/[slug]`                                                                                                                      | `features/public/sistem`    |
-| `/informasi`, `/informasi/[slug]`                                                                                                                | `features/public/informasi` |
-| `/download`                                                                                                                                      | `features/public/download`  |
-| `/faq`                                                                                                                                           | `features/public/faq`       |
-| `/kontak`                                                                                                                                        | `features/public/kontak`    |
+| Route publik                                                                                                                                   | Folder fitur                |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| `/`                                                                                                                                            | `features/public/home`      |
+| `/profil` (satu halaman, anchor `#visi-misi`, `#tupoksi`, `#struktur-organisasi`, `#pegawai`, `#maklumat-pelayanan`), `/profil/pegawai/[slug]` | `features/public/profil`    |
+| `/layanan`                                                                                                                                     | `features/public/layanan`   |
+| `/sistem`, `/sistem/[slug]`                                                                                                                    | `features/public/sistem`    |
+| `/informasi`, `/informasi/[slug]`                                                                                                              | `features/public/informasi` |
+| `/download`                                                                                                                                    | `features/public/download`  |
+| `/faq`                                                                                                                                         | `features/public/faq`       |
+| `/kontak`                                                                                                                                      | `features/public/kontak`    |
 
 | Route admin                        | Folder fitur                                                             |
 | ---------------------------------- | ------------------------------------------------------------------------ |
@@ -120,6 +120,8 @@ Alur data: `app/**/page.tsx` → `services/*` → `data/dummy/*` (nanti: endpoin
 | `/admin/faq`                       | `features/admin/faq`                                                     |
 | `/admin/pengguna`                  | `features/admin/pengguna`                                                |
 | `/admin/pengaturan`                | `features/admin/pengaturan`                                              |
+
+Profil adalah satu halaman mengalir (pola jti.pnb.ac.id/profile) tanpa submenu. URL lama `/profil/visi-misi`, `/profil/tupoksi`, `/profil/struktur-organisasi`, `/profil/pegawai`, `/profil/maklumat-pelayanan` dialihkan ke anchor-nya lewat `redirects` di `next.config.ts`. Daftar bagian ada di `features/public/profil/sections.ts`.
 
 Route admin memakai route group: `app/admin/(auth)/login` (tanpa sidebar) dan `app/admin/(panel)/*` (dilindungi `AdminShell`).
 
@@ -138,7 +140,7 @@ Catatan: bagian 7 rancangan tidak mencantumkan `features/admin/faq`, tetapi site
 
 | Hal             | Aturan                                   | Contoh                                                                     |
 | --------------- | ---------------------------------------- | -------------------------------------------------------------------------- |
-| File dan folder | kebab-case                               | `status-kelola-badge.tsx`, `pegawai-list.tsx`                              |
+| File dan folder | kebab-case                               | `status-kelola-badge.tsx`, `pegawai-directory.tsx`                         |
 | Komponen React  | PascalCase, named export                 | `export function StatusKelolaBadge()`                                      |
 | Hook            | camelCase diawali `use`                  | `useSistemFilter`                                                          |
 | Fungsi service  | kata kerja + entity                      | `getSistemList`, `getPegawaiBySlug`                                        |
