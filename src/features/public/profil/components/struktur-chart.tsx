@@ -44,48 +44,40 @@ export function StrukturChart({
   return (
     <div className="space-y-12">
       {pohon.map((akar) => {
+        // Bawahan langsung dibagi per baris: tim (punya anggota) maks 3 per baris, perorangan maks 4.
         const tim = akar.anak.filter((n) => n.anak.length > 0);
         const tunggal = akar.anak.filter((n) => n.anak.length === 0);
+        const baris = [...potong(tim, 3), ...potong(tunggal, 4)];
+        const terakhir = akar.anak.length > 0 ? baris.at(-1)?.at(-1)?.id : undefined;
         return (
-          <div key={akar.id} className="flex flex-col items-center">
-            <Orang
-              node={akar}
-              linkable={linkable}
-              className="w-full max-w-xs flex-col border-primary/40 p-5 text-center shadow-md ring-4 ring-secondary"
-              avatar="size-16 text-base"
-            />
-            {akar.anak.length > 0 && <span aria-hidden className="my-2 h-8 w-0.5 bg-border" />}
-            <div className="w-full space-y-4">
-              {tim.length > 0 && (
-                <ul
-                  className={cn(
-                    "grid items-start gap-4 md:grid-cols-2",
-                    tim.length >= 3 && "xl:grid-cols-3",
-                  )}
-                >
-                  {tim.map((n) => (
-                    <li key={n.id} className="rounded-2xl border bg-card p-4">
-                      <Orang
-                        node={n}
-                        linkable={linkable}
-                        className="border-0 bg-transparent p-0"
-                        avatar="size-12 text-sm"
-                      />
-                      <Anggota daftar={n.anak} linkable={linkable} />
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {tunggal.length > 0 && (
-                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  {tunggal.map((n) => (
-                    <li key={n.id}>
-                      <Orang node={n} linkable={linkable} className="h-full p-4" />
-                    </li>
-                  ))}
-                </ul>
-              )}
+          <div key={akar.id}>
+            <div className="lg:flex lg:justify-center">
+              <Orang
+                node={akar}
+                linkable={linkable}
+                className="w-full flex-col border-primary/40 p-5 text-center shadow-md ring-4 ring-secondary lg:max-w-xs"
+                avatar="size-16 text-base"
+              />
             </div>
+            {baris.length > 0 && (
+              // HP: pohon vertikal dengan garis di kiri. Desktop: garis batang + garis bus per baris.
+              <div
+                className={cn(
+                  "relative space-y-4 pt-5 lg:space-y-0 lg:pt-0",
+                  "before:absolute before:top-0 before:left-3 before:h-5 before:border-l-2 before:border-[color-mix(in_oklab,var(--primary)_55%,var(--background))] lg:before:hidden",
+                )}
+              >
+                {baris.map((isi, i) => (
+                  <BarisStruktur
+                    key={isi[0].id}
+                    isi={isi}
+                    lanjut={i < baris.length - 1}
+                    terakhirId={terakhir}
+                    linkable={linkable}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         );
       })}
@@ -93,12 +85,103 @@ export function StrukturChart({
   );
 }
 
-/** Daftar anggota tim (bertingkat bila ada level lebih dalam). */
+function potong<T>(arr: T[], n: number): T[][] {
+  const hasil: T[][] = [];
+  for (let i = 0; i < arr.length; i += n) hasil.push(arr.slice(i, i + n));
+  return hasil;
+}
+
+const GARIS = "border-[color-mix(in_oklab,var(--primary)_55%,var(--background))]";
+
+/** Satu baris bawahan langsung beserta garis penghubungnya. */
+function BarisStruktur({
+  isi,
+  lanjut,
+  terakhirId,
+  linkable,
+}: {
+  isi: Node[];
+  /** Masih ada baris di bawahnya: garis batang diteruskan ke bawah. */
+  lanjut: boolean;
+  terakhirId?: number;
+  linkable: boolean;
+}) {
+  const n = isi.length;
+  // Jarak dari tepi ke titik tengah kolom pertama/terakhir (gap grid 1.5rem).
+  const inset = `calc((100% - ${n - 1} * 1.5rem) / ${2 * n})`;
+  return (
+    <div
+      className="relative space-y-4 lg:grid lg:items-start lg:gap-6 lg:space-y-0 lg:pt-10"
+      style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}
+    >
+      {/* Desktop: batang dari atas, bus horizontal, dan lanjutan batang ke baris berikutnya. */}
+      <span
+        aria-hidden
+        className={cn("absolute top-0 left-1/2 hidden h-5 border-l-2 lg:block", GARIS)}
+      />
+      {n > 1 && (
+        <span
+          aria-hidden
+          className={cn("absolute top-5 hidden border-t-2 lg:block", GARIS)}
+          style={{ left: inset, right: inset }}
+        />
+      )}
+      {lanjut && (
+        <span
+          aria-hidden
+          className={cn("absolute top-5 bottom-0 left-1/2 hidden border-l-2 lg:block", GARIS)}
+        />
+      )}
+      {isi.map((node) => (
+        <div
+          key={node.id}
+          className={cn(
+            "relative pl-8 lg:pl-0",
+            // HP: garis vertikal kiri (berhenti di node terakhir) + cabang horizontal.
+            "before:absolute before:top-0 before:left-3 before:border-l-2",
+            node.id === terakhirId ? "before:h-9" : "before:-bottom-4",
+            "after:absolute after:top-9 after:left-3 after:w-5 after:border-t-2",
+            "before:border-[color-mix(in_oklab,var(--primary)_55%,var(--background))] after:border-[color-mix(in_oklab,var(--primary)_55%,var(--background))]",
+            // Desktop: garis turun dari bus ke kartu.
+            "lg:before:-top-5 lg:before:bottom-auto lg:before:left-1/2 lg:before:h-5 lg:after:hidden",
+          )}
+        >
+          {node.anak.length > 0 ? (
+            <div className="relative rounded-2xl border bg-card p-4 shadow-sm">
+              <Orang
+                node={node}
+                linkable={linkable}
+                className="border-0 bg-transparent p-0"
+                avatar="size-12 text-sm"
+              />
+              <Anggota daftar={node.anak} linkable={linkable} />
+            </div>
+          ) : (
+            <Orang node={node} linkable={linkable} className="relative p-4 shadow-sm" />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Daftar anggota tim, bergaris dari ketua ke tiap anggota (bertingkat bila ada level lebih dalam). */
 function Anggota({ daftar, linkable }: { daftar: Node[]; linkable: boolean }) {
   return (
-    <ul className="mt-4 space-y-1 border-l-2 border-border pl-3">
-      {daftar.map((n) => (
-        <li key={n.id}>
+    <ul className="mt-3 ml-6 space-y-1">
+      {daftar.map((n, i) => (
+        <li
+          key={n.id}
+          className={cn(
+            "relative pl-5",
+            "before:absolute before:left-0 before:border-l-2",
+            // Garis tidak saling tumpang tindih: hanya anggota pertama yang menyambung ke ketua.
+            i === 0 ? "before:-top-3" : "before:top-0",
+            i === daftar.length - 1 ? (i === 0 ? "before:h-9" : "before:h-6") : "before:-bottom-1",
+            "after:absolute after:top-6 after:left-0 after:w-4 after:border-t-2",
+            "before:border-[color-mix(in_oklab,var(--primary)_55%,var(--background))] after:border-[color-mix(in_oklab,var(--primary)_55%,var(--background))]",
+          )}
+        >
           <Orang
             node={n}
             linkable={linkable}
