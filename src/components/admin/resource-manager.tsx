@@ -201,7 +201,10 @@ export function ResourceManager<T extends { id: number }>({
                     {k.header}
                   </TableHead>
                 ))}
-                <TableHead className="w-24 text-right">Aksi</TableHead>
+                {/* Kolom Aksi menempel di kanan agar tetap terlihat saat tabel digeser di layar sempit. */}
+                <TableHead className="sticky right-0 w-24 bg-card text-right shadow-[-8px_0_8px_-8px_var(--color-border)] sm:static sm:shadow-none">
+                  Aksi
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -212,7 +215,7 @@ export function ResourceManager<T extends { id: number }>({
                       {k.cell(item)}
                     </TableCell>
                   ))}
-                  <TableCell className="text-right">
+                  <TableCell className="sticky right-0 bg-card text-right shadow-[-8px_0_8px_-8px_var(--color-border)] sm:static sm:shadow-none">
                     <div className="flex justify-end gap-1">
                       <Button
                         variant="ghost"

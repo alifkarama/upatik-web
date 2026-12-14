@@ -54,7 +54,7 @@ export function ariaField(id: string, error?: string, hint?: string) {
 }
 
 export const selectClass =
-  "h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive dark:bg-input/30";
+  "select-native h-8 w-full min-w-0 cursor-pointer rounded-lg border border-input px-2.5 text-base transition-colors outline-none md:text-sm focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive dark:bg-input/30";
 
 export function Checkbox({
   id,
