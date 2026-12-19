@@ -16,7 +16,7 @@ export function SistemList({ items }: { items: Sistem[] }) {
     );
   }
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="divide-y overflow-hidden rounded-xl border bg-card">
       {items.map((s) => (
         <li key={s.id}>
           <SistemCard sistem={s} />

@@ -18,10 +18,18 @@ import { NAV_PUBLIK, isAktif } from "@/lib/config/navigasi";
 import { PERMOHONAN_ONLINE_URL } from "@/lib/config/site";
 import { cn } from "@/lib/utils";
 
+// Desktop: tautan teks dengan penanda garis di tepi bawah header untuk halaman aktif.
 const linkClass = (aktif: boolean) =>
   cn(
-    "inline-flex h-9 items-center gap-1 rounded-full px-3.5 text-sm font-semibold transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
-    aktif ? "bg-secondary text-secondary-foreground" : "text-foreground/75",
+    "relative inline-flex h-16 items-center gap-1 px-3 text-sm font-medium transition-colors outline-none after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full hover:text-foreground focus-visible:after:bg-ring",
+    aktif ? "text-foreground after:bg-primary" : "text-muted-foreground",
+  );
+
+// Menu seluler: baris setinggi 44px (target sentuh minimum).
+const linkSelulerClass = (aktif: boolean) =>
+  cn(
+    "flex h-11 w-full items-center rounded-md px-3 text-base font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+    aktif ? "bg-secondary text-secondary-foreground" : "row-hover text-foreground",
   );
 
 export function SiteHeader({ kontak }: { kontak: { email: string; telepon: string } }) {
@@ -30,18 +38,18 @@ export function SiteHeader({ kontak }: { kontak: { email: string; telepon: strin
   const tutup = () => setMenuBuka(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-lg supports-backdrop-filter:bg-background/75">
+    <header className="sticky top-0 z-50 border-b bg-background">
       <a
         href="#konten-utama"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
       >
         Lewati ke konten utama
       </a>
-      <div className="container-page flex h-18 items-center justify-between gap-4">
+      <div className="container-page flex h-16 items-center justify-between gap-4">
         <Logo />
 
         <nav aria-label="Navigasi utama" className="hidden lg:block">
-          <ul className="flex items-center gap-0.5">
+          <ul className="flex items-center">
             {NAV_PUBLIK.map((item) => {
               const aktif = isAktif(pathname, item.href);
               if (!item.children) {
@@ -82,10 +90,28 @@ export function SiteHeader({ kontak }: { kontak: { email: string; telepon: strin
           </ul>
         </nav>
 
+        <a
+          href={PERMOHONAN_ONLINE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(
+            buttonVariants({ variant: "outline", size: "lg" }),
+            "hidden px-3 lg:inline-flex",
+          )}
+        >
+          Permohonan online <ExternalLink data-icon="inline-end" aria-hidden />
+          <span className="sr-only">(membuka tab baru)</span>
+        </a>
+
         <Sheet open={menuBuka} onOpenChange={setMenuBuka}>
           <SheetTrigger
             render={
-              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Buka menu" />
+              <Button
+                variant="ghost"
+                size="icon-lg"
+                className="size-11 lg:hidden"
+                aria-label="Buka menu"
+              />
             }
           >
             <Menu />
@@ -109,7 +135,7 @@ export function SiteHeader({ kontak }: { kontak: { email: string; telepon: strin
                               <Link
                                 href={child.href}
                                 onClick={tutup}
-                                className={cn(linkClass(pathname === child.href), "w-full")}
+                                className={linkSelulerClass(pathname === child.href)}
                               >
                                 {child.label}
                               </Link>
@@ -121,7 +147,7 @@ export function SiteHeader({ kontak }: { kontak: { email: string; telepon: strin
                       <Link
                         href={item.href}
                         onClick={tutup}
-                        className={cn(linkClass(isAktif(pathname, item.href)), "w-full")}
+                        className={linkSelulerClass(isAktif(pathname, item.href))}
                       >
                         {item.label}
                       </Link>
@@ -135,7 +161,7 @@ export function SiteHeader({ kontak }: { kontak: { email: string; telepon: strin
                 href={PERMOHONAN_ONLINE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(buttonVariants({ size: "lg" }), "w-full")}
+                className={cn(buttonVariants({ size: "xl" }), "w-full")}
               >
                 Permohonan online <ExternalLink data-icon="inline-end" aria-hidden />
                 <span className="sr-only">(membuka tab baru)</span>

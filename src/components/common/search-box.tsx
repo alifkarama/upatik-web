@@ -34,7 +34,7 @@ export function SearchBox({
         type="search"
         defaultValue={defaultValue}
         placeholder={placeholder}
-        className="h-10 pl-9"
+        className="h-11 pl-9"
       />
       {Object.entries(hidden).map(([k, v]) =>
         v ? <input key={k} type="hidden" name={k} value={v} /> : null,

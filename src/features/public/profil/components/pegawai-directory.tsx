@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
 
 import { AvatarPegawai } from "@/components/common/avatar-pegawai";
 import { EmptyState } from "@/components/common/empty-state";
@@ -27,32 +27,26 @@ export function PegawaiDirectory({ items, sistem }: { items: Pegawai[]; sistem: 
 
   return (
     <>
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {[...items].sort(urut).map((p) => (
           <li key={p.id}>
             <button
               type="button"
               onClick={() => setDipilih(p)}
-              className="group flex h-full w-full card-hover flex-col items-center rounded-2xl border bg-card p-6 text-center outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              aria-haspopup="dialog"
+              className="group flex h-full w-full press items-center gap-4 rounded-xl border bg-card p-4 text-left outline-none hover:border-primary/40 focus-visible:ring-3 focus-visible:ring-ring/50"
             >
-              <span className="relative mb-5 block size-28">
-                <span
-                  aria-hidden
-                  className="absolute inset-0 -rotate-6 rounded-3xl bg-secondary transition-transform duration-300 group-hover:rotate-6"
-                />
-                <AvatarPegawai
-                  nama={p.nama}
-                  foto={p.foto}
-                  className="relative size-28 border-4 border-card text-2xl shadow-md"
-                />
-              </span>
-              <span className="leading-snug font-semibold group-hover:text-primary">{p.nama}</span>
-              <span className="mt-1 text-sm text-muted-foreground">{p.jabatan}</span>
-              <span className="mt-auto w-full pt-5">
-                <span className="block w-full rounded-lg border border-primary/20 py-2 text-sm font-semibold text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  Lihat detail
+              <AvatarPegawai nama={p.nama} foto={p.foto} className="size-16 shrink-0 text-lg" />
+              <span className="min-w-0 flex-1">
+                <span className="block leading-snug font-semibold group-hover:text-primary">
+                  {p.nama}
                 </span>
+                <span className="mt-0.5 block text-sm text-muted-foreground">{p.jabatan}</span>
               </span>
+              <ChevronRight
+                className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 ease-(--ease-out) group-hover:translate-x-0.5 group-hover:text-primary"
+                aria-hidden
+              />
             </button>
           </li>
         ))}

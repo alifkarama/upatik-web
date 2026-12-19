@@ -17,7 +17,7 @@ import { SistemLogo } from "./sistem-logo";
 export function SistemDetailAksi({ sistem }: { sistem: Sistem }) {
   return (
     <div className="mt-6 flex flex-wrap items-center gap-4">
-      <SistemLogo sistem={sistem} className="size-12 bg-card" />
+      <SistemLogo sistem={sistem} className="size-12" />
       <span className="text-sm font-medium text-muted-foreground">
         Kategori {LABEL_KATEGORI_SISTEM[sistem.kategori]}
       </span>
@@ -49,10 +49,11 @@ export function SistemDetail({ sistem, pic }: { sistem: Sistem; pic: Pegawai | n
       <div className="space-y-6">
         <div
           className={cn(
-            "flex gap-3 rounded-2xl border p-5",
-            sistem.status_kelola === "dikelola_upatik" && "border-success/30 bg-success-soft",
-            sistem.status_kelola === "dikelola_bersama" && "border-info/30 bg-info-soft",
-            bukanUpatik && "border-warning/30 bg-warning-soft",
+            "flex gap-3 rounded-xl p-5",
+            sistem.status_kelola === "dikelola_upatik" &&
+              "bg-success-soft text-success-soft-foreground",
+            sistem.status_kelola === "dikelola_bersama" && "bg-info-soft text-info-soft-foreground",
+            bukanUpatik && "bg-warning-soft text-warning-soft-foreground",
           )}
         >
           <StatusIcon className="mt-0.5 size-5 shrink-0" aria-hidden />

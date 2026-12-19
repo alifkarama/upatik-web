@@ -5,23 +5,23 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * DESIGN SYSTEM UPA TIK
+ * DESIGN SYSTEM UPA TIK — "papan direktori kampus"
  * ------------------------------------------------------------------
- * Semua warna situs diatur di blok :root dan .dark di bawah.
- * Palet saat ini SEMENTARA (sky blue + aqua + biru malam). Jika warna
- * resmi UPA TIK/PNB sudah ada, cukup ganti nilai di :root dan .dark;
- * komponen tidak perlu diubah.
+ * Arah: situs ini dipakai untuk mencari dan membuka sistem kampus, jadi
+ * tampilannya meniru papan direktori gedung: tipografi tegas, daftar
+ * berbaris dengan garis tipis, satu warna biru institusi, dan satu aksen
+ * kuning marigold (bunga canang) yang dipakai hemat sebagai penanda.
+ * Bidang datar, tanpa gradasi, glow, atau bayangan dekoratif.
  *
- * Gaya "modern cerah": hero dan footer berlatar biru malam (ink) dengan
- * cahaya gradasi (bg-aurora), kartu putih membulat dengan bayangan lembut,
- * tombol berbentuk pil, judul halaman berlatar gradasi biru muda (bg-sky-wash).
- * Font: Plus Jakarta Sans.
+ * Semua warna diatur di :root dan .dark. Palet masih sementara; jika warna
+ * resmi UPA TIK/PNB sudah ada, cukup ganti nilainya di sini.
+ * Font: Schibsted Grotesk (judul), Public Sans (teks), Geist Mono (slug/data).
  */
 
 @theme inline {
   /* Tipografi */
-  --font-sans: var(--font-jakarta);
-  --font-heading: var(--font-jakarta);
+  --font-sans: var(--font-public-sans);
+  --font-heading: var(--font-schibsted);
   --font-mono: var(--font-geist-mono);
 
   /* Warna dasar shadcn */
@@ -85,69 +85,73 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Gerak (Emil Kowalski): ease-out kuat untuk masuk/keluar, ease biasa untuk hover. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 :root {
-  --radius: 0.75rem;
+  --radius: 0.625rem;
 
-  /* Netral: abu-abu sedikit kebiruan */
+  /* Netral: putih bersih dengan abu-abu biru yang sangat tipis */
   --background: oklch(1 0 0);
-  --foreground: oklch(0.22 0.04 255);
+  --foreground: oklch(0.2 0.03 260);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.04 255);
+  --card-foreground: oklch(0.2 0.03 260);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.04 255);
-  --muted: oklch(0.975 0.008 240);
-  --muted-foreground: oklch(0.5 0.025 255);
-  --border: oklch(0.92 0.012 240);
-  --input: oklch(0.89 0.014 240);
+  --popover-foreground: oklch(0.2 0.03 260);
+  --muted: oklch(0.972 0.006 255);
+  --muted-foreground: oklch(0.47 0.025 260);
+  --border: oklch(0.905 0.01 255);
+  --input: oklch(0.86 0.014 255);
 
-  /* Utama: sky blue (versi lebih gelap agar teks putih di atasnya lolos AA) */
-  --primary: oklch(0.54 0.15 240);
-  --primary-foreground: oklch(0.99 0.005 240);
-  --secondary: oklch(0.96 0.025 235);
-  --secondary-foreground: oklch(0.42 0.12 242);
-  --accent: oklch(0.955 0.03 235);
-  --accent-foreground: oklch(0.42 0.12 242);
-  --ring: oklch(0.685 0.169 237);
+  /* Utama: biru institusi (teks putih di atasnya lolos AA) */
+  --primary: oklch(0.46 0.17 258);
+  --primary-foreground: oklch(0.99 0.004 255);
+  --secondary: oklch(0.955 0.022 258);
+  --secondary-foreground: oklch(0.38 0.15 258);
+  --accent: oklch(0.955 0.022 258);
+  --accent-foreground: oklch(0.38 0.15 258);
+  --ring: oklch(0.55 0.17 258);
 
-  /* Brand: sky blue cerah (#0ea5e9) untuk gradasi dan dekorasi, bukan teks */
-  --brand: oklch(0.685 0.169 237);
+  /* Brand: biru utama yang lebih terang, untuk bidang kecil dan ikon */
+  --brand: oklch(0.58 0.17 256);
 
-  /* Ink: biru malam untuk hero, footer, dan bidang gelap */
-  --ink: oklch(0.2 0.05 255);
-  --ink-foreground: oklch(0.98 0.008 240);
+  /* Ink: biru malam datar untuk footer dan bidang gelap */
+  --ink: oklch(0.23 0.06 262);
+  --ink-foreground: oklch(0.98 0.006 255);
 
-  /* Aksen: aqua untuk sorotan di atas bidang gelap (CTA, label baru) */
-  --highlight: oklch(0.87 0.12 200);
-  --highlight-foreground: oklch(0.2 0.05 255);
+  /* Aksen: kuning marigold, penanda hemat (bukan untuk teks di atas putih) */
+  --highlight: oklch(0.84 0.15 82);
+  --highlight-foreground: oklch(0.23 0.06 262);
 
   /* Semantik (status kelola sistem, notifikasi) */
-  --destructive: oklch(0.577 0.245 27.325);
-  --success: oklch(0.55 0.14 155);
-  --success-soft: oklch(0.95 0.05 155);
-  --success-soft-foreground: oklch(0.38 0.1 155);
-  --warning: oklch(0.7 0.16 65);
-  --warning-soft: oklch(0.96 0.05 80);
-  --warning-soft-foreground: oklch(0.43 0.11 55);
-  --info: oklch(0.58 0.13 230);
-  --info-soft: oklch(0.95 0.03 230);
-  --info-soft-foreground: oklch(0.4 0.1 235);
+  --destructive: oklch(0.56 0.22 27);
+  --success: oklch(0.54 0.13 155);
+  --success-soft: oklch(0.955 0.04 155);
+  --success-soft-foreground: oklch(0.37 0.09 155);
+  --warning: oklch(0.7 0.15 65);
+  --warning-soft: oklch(0.965 0.045 82);
+  --warning-soft-foreground: oklch(0.42 0.1 55);
+  --info: oklch(0.55 0.13 240);
+  --info-soft: oklch(0.955 0.025 245);
+  --info-soft-foreground: oklch(0.39 0.11 250);
 
-  --chart-1: oklch(0.54 0.15 240);
-  --chart-2: oklch(0.8 0.13 200);
-  --chart-3: oklch(0.55 0.14 155);
-  --chart-4: oklch(0.58 0.13 230);
+  --chart-1: oklch(0.46 0.17 258);
+  --chart-2: oklch(0.84 0.15 82);
+  --chart-3: oklch(0.54 0.13 155);
+  --chart-4: oklch(0.58 0.17 256);
   --chart-5: oklch(0.6 0.18 25);
 
-  --sidebar: oklch(0.985 0.006 240);
-  --sidebar-foreground: oklch(0.22 0.04 255);
-  --sidebar-primary: oklch(0.54 0.15 240);
-  --sidebar-primary-foreground: oklch(0.99 0.005 240);
-  --sidebar-accent: oklch(0.955 0.03 235);
-  --sidebar-accent-foreground: oklch(0.42 0.12 242);
-  --sidebar-border: oklch(0.92 0.012 240);
-  --sidebar-ring: oklch(0.685 0.169 237);
+  --sidebar: oklch(0.982 0.004 255);
+  --sidebar-foreground: oklch(0.2 0.03 260);
+  --sidebar-primary: oklch(0.46 0.17 258);
+  --sidebar-primary-foreground: oklch(0.99 0.004 255);
+  --sidebar-accent: oklch(0.945 0.012 258);
+  --sidebar-accent-foreground: oklch(0.2 0.03 260);
+  --sidebar-border: oklch(0.905 0.01 255);
+  --sidebar-ring: oklch(0.55 0.17 258);
 }
 
 .dark {
@@ -162,20 +166,20 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
 
-  --primary: oklch(0.74 0.14 237);
-  --primary-foreground: oklch(0.2 0.05 255);
+  --primary: oklch(0.72 0.14 256);
+  --primary-foreground: oklch(0.2 0.05 262);
   --secondary: oklch(0.28 0.04 258);
   --secondary-foreground: oklch(0.93 0.02 255);
   --accent: oklch(0.28 0.04 258);
   --accent-foreground: oklch(0.93 0.02 255);
-  --ring: oklch(0.685 0.169 237);
+  --ring: oklch(0.66 0.15 256);
 
-  --brand: oklch(0.685 0.169 237);
-  --ink: oklch(0.14 0.04 255);
+  --brand: oklch(0.66 0.15 256);
+  --ink: oklch(0.14 0.04 262);
   --ink-foreground: oklch(0.98 0.008 240);
 
-  --highlight: oklch(0.87 0.12 200);
-  --highlight-foreground: oklch(0.2 0.05 255);
+  --highlight: oklch(0.84 0.15 82);
+  --highlight-foreground: oklch(0.2 0.05 262);
 
   --destructive: oklch(0.704 0.191 22.216);
   --success: oklch(0.7 0.14 155);
@@ -210,15 +214,38 @@
   }
   html {
     @apply font-sans;
+    accent-color: var(--primary);
+    caret-color: var(--primary);
+    scrollbar-color: var(--input) transparent;
+    -webkit-tap-highlight-color: transparent;
   }
   body {
     @apply bg-background text-foreground;
+    text-rendering: optimizeLegibility;
   }
   h1,
   h2,
   h3,
   h4 {
     @apply font-heading text-balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background-color: color-mix(in oklch, var(--highlight) 55%, transparent);
+    color: var(--foreground);
+  }
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  time,
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline-offset: 2px;
   }
 }
 
@@ -227,13 +254,13 @@
  * ukuran konsisten di semua halaman.
  */
 @utility text-display {
-  @apply text-4xl leading-tight font-bold tracking-tight sm:text-5xl;
+  @apply text-[2.5rem] leading-[1.02] font-bold tracking-[-0.03em] sm:text-6xl lg:text-7xl;
 }
 @utility text-h1 {
-  @apply text-3xl leading-tight font-bold tracking-tight sm:text-4xl;
+  @apply text-4xl leading-[1.05] font-bold tracking-[-0.025em] sm:text-5xl;
 }
 @utility text-h2 {
-  @apply text-2xl leading-snug font-semibold tracking-tight sm:text-3xl;
+  @apply text-2xl leading-tight font-bold tracking-[-0.02em] sm:text-3xl;
 }
 @utility text-h3 {
   @apply text-xl leading-snug font-semibold;
@@ -242,7 +269,7 @@
   @apply text-lg leading-snug font-semibold;
 }
 @utility text-lead {
-  @apply text-lg leading-relaxed text-muted-foreground;
+  @apply text-lg leading-relaxed text-muted-foreground sm:text-xl;
 }
 
 /*
@@ -258,56 +285,46 @@
 }
 
 /*
- * Gaya modern cerah.
- * bg-aurora: latar biru malam dengan cahaya gradasi sky/aqua (hero, footer).
- * bg-sky-wash: latar terang bergradasi biru muda (judul halaman, pita CTA).
- * text-gradient: teks bergradasi primary ke brand (angka statistik).
- * text-eyebrow: label kecil di atas judul.
- * card-hover: kartu terangkat sedikit dan berbayang saat disorot.
+ * Gaya "papan direktori".
+ * row-hover: baris daftar yang diberi latar tipis saat disorot (hanya perangkat
+ *   dengan hover, sesuai prinsip Emil: hover tidak boleh "lengket" di layar sentuh).
+ * press: umpan balik tekan (skala 0.97) untuk tombol dan tautan besar.
+ * enter-rise: satu momen gerak masuk (beranda). Otomatis mati bila pengguna
+ *   memilih kurangi gerak.
  */
-@utility bg-aurora {
-  background-color: var(--ink);
-  background-image:
-    radial-gradient(
-      60% 80% at 85% 10%,
-      color-mix(in oklch, var(--brand) 55%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      45% 60% at 10% 100%,
-      color-mix(in oklch, var(--highlight) 30%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      40% 50% at 45% 40%,
-      color-mix(in oklch, var(--primary) 35%, transparent),
-      transparent 75%
-    );
+@utility row-hover {
+  transition: background-color 150ms ease;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: var(--muted);
+    }
+  }
 }
-@utility bg-sky-wash {
-  background-color: var(--secondary);
-  background-image:
-    radial-gradient(
-      50% 120% at 100% 0%,
-      color-mix(in oklch, var(--brand) 22%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      40% 90% at 0% 100%,
-      color-mix(in oklch, var(--highlight) 30%, transparent),
-      transparent 70%
-    );
+@utility press {
+  transition-property: transform, background-color, border-color, color, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+  &:active {
+    transform: scale(0.97);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      transform: none;
+    }
+  }
 }
-@utility text-gradient {
-  background-image: linear-gradient(120deg, var(--primary), var(--brand));
-  background-clip: text;
-  color: transparent;
+@utility enter-rise {
+  animation: enter-rise 600ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 80ms);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }
-@utility text-eyebrow {
-  @apply text-xs font-bold tracking-[0.18em] uppercase;
-}
-@utility card-hover {
-  @apply transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0;
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 }
 
 /* <select> bawaan dengan panah sendiri agar senada dengan Input (dipakai di form admin). */
@@ -345,7 +362,7 @@
     @apply font-medium text-primary underline underline-offset-4;
   }
   .rich-text blockquote {
-    @apply rounded-r-lg border-l-4 border-brand bg-muted/60 px-5 py-4 text-muted-foreground italic;
+    @apply rounded-lg bg-muted px-5 py-4 text-muted-foreground;
   }
   .rich-text img {
     @apply my-6 h-auto max-w-full rounded-lg;

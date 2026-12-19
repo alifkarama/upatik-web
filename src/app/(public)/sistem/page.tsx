@@ -45,7 +45,7 @@ export default async function SistemPage({ searchParams }: PageProps<"/sistem">)
         breadcrumb={[{ label: "Sistem" }]}
       />
       <div className="container-page space-y-8 py-10">
-        <div className="space-y-4 rounded-2xl border bg-card p-4 shadow-sm sm:p-5">
+        <div className="space-y-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <FilterChips
               label="Filter kategori sistem"
@@ -62,15 +62,15 @@ export default async function SistemPage({ searchParams }: PageProps<"/sistem">)
               />
             </div>
           </div>
-          <section aria-labelledby="keterangan-status" className="border-t pt-4">
-            <h2 id="keterangan-status" className="text-eyebrow text-muted-foreground">
+          <section aria-labelledby="keterangan-status" className="rounded-xl bg-muted p-4 sm:p-5">
+            <h2 id="keterangan-status" className="text-sm font-semibold">
               Arti status kelola
             </h2>
-            <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+            <ul className="mt-3 grid gap-4 sm:grid-cols-3">
               {(Object.keys(STATUS_KELOLA) as StatusKelola[]).map((k) => (
                 <li key={k} className="space-y-1.5">
                   <StatusKelolaBadge status={k} />
-                  <p className="text-xs text-muted-foreground">{STATUS_KELOLA[k].deskripsi}</p>
+                  <p className="text-sm text-muted-foreground">{STATUS_KELOLA[k].deskripsi}</p>
                 </li>
               ))}
             </ul>

@@ -41,24 +41,18 @@ export function ProfilSectionNav({
   }, [sections]);
 
   return (
-    <nav
-      aria-label="Bagian halaman profil"
-      className="sticky top-18 z-40 border-b bg-background/90 backdrop-blur-lg supports-backdrop-filter:bg-background/75"
-    >
-      <ul
-        ref={daftarRef}
-        className="container-page flex gap-1 overflow-x-auto py-2.5 lg:justify-center"
-      >
+    <nav aria-label="Bagian halaman profil" className="sticky top-16 z-40 border-b bg-background">
+      <ul ref={daftarRef} className="container-page flex gap-1 overflow-x-auto">
         {sections.map((s) => (
           <li key={s.id} className="shrink-0">
             <a
               href={`#${s.id}`}
               aria-current={aktif === s.id ? "location" : undefined}
               className={cn(
-                "block rounded-full px-4 py-1.5 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                "relative flex h-12 items-center px-3 text-sm font-medium whitespace-nowrap transition-colors outline-none after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full focus-visible:after:bg-ring",
                 aktif === s.id
-                  ? "bg-primary text-primary-foreground"
-                  : "text-foreground/75 hover:bg-secondary hover:text-secondary-foreground",
+                  ? "text-foreground after:bg-primary"
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
               {s.label}

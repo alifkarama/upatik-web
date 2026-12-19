@@ -29,7 +29,7 @@ export function AdminTopbar({ user }: { user: User }) {
   const [menuBuka, setMenuBuka] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 flex h-14 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur lg:px-6">
+    <header className="sticky top-0 z-40 flex h-14 items-center gap-3 border-b bg-background px-4 lg:px-6">
       <Sheet open={menuBuka} onOpenChange={setMenuBuka}>
         <SheetTrigger
           render={
