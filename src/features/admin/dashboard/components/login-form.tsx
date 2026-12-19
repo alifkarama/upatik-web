@@ -58,6 +58,7 @@ export function LoginForm() {
               autoComplete="username"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              className="h-11"
             />
           </FormField>
           <FormField id="password" label="Kata sandi" error={error ?? undefined}>
@@ -67,9 +68,10 @@ export function LoginForm() {
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              className="h-11"
             />
           </FormField>
-          <Button type="submit" size="lg" className="w-full" disabled={proses}>
+          <Button type="submit" size="xl" className="w-full" disabled={proses}>
             <LogIn data-icon="inline-start" aria-hidden /> {proses ? "Memeriksa…" : "Masuk"}
           </Button>
         </form>

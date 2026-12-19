@@ -29,18 +29,8 @@ export function PageHeader({
 }) {
   const crumbs: Crumb[] = [{ label: "Beranda", href: "/" }, ...breadcrumb];
   return (
-    <section className="relative isolate overflow-hidden bg-sky-wash">
-      <svg
-        aria-hidden
-        className="pointer-events-none absolute -top-24 -right-24 -z-10 size-96 text-primary/10"
-        viewBox="0 0 200 200"
-        fill="none"
-      >
-        <circle cx="100" cy="100" r="60" stroke="currentColor" />
-        <circle cx="100" cy="100" r="80" stroke="currentColor" />
-        <circle cx="100" cy="100" r="99" stroke="currentColor" strokeDasharray="2 5" />
-      </svg>
-      <div className="container-page py-12 md:py-16">
+    <section className="border-b">
+      <div className="container-page pt-8 pb-10 md:pt-10 md:pb-14">
         <Breadcrumb>
           <BreadcrumbList>
             {crumbs.map((c, i) => {
@@ -60,8 +50,8 @@ export function PageHeader({
             })}
           </BreadcrumbList>
         </Breadcrumb>
-        <h1 className="mt-5 text-h1">{title}</h1>
-        {description && <p className="mt-3 max-w-3xl text-lead">{description}</p>}
+        <h1 className="mt-6 max-w-4xl text-h1 md:mt-8">{title}</h1>
+        {description && <p className="mt-4 max-w-2xl text-lead">{description}</p>}
         {children}
       </div>
     </section>

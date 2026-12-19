@@ -47,24 +47,14 @@ export default async function ProfilPage() {
       <ProfilSectionNav sections={tampil} />
 
       {ada("visi-misi") && (
-        <ProfilSection
-          id="visi-misi"
-          eyebrow="Tentang kami"
-          title="Visi dan Misi"
-          muted={muted("visi-misi")}
-        >
+        <ProfilSection id="visi-misi" title="Visi dan Misi" muted={muted("visi-misi")}>
           <ProfilKartuTeks>
             <RichText html={visiMisi} className="max-w-none" />
           </ProfilKartuTeks>
         </ProfilSection>
       )}
       {ada("tupoksi") && (
-        <ProfilSection
-          id="tupoksi"
-          eyebrow="Peran"
-          title="Tugas Pokok dan Fungsi"
-          muted={muted("tupoksi")}
-        >
+        <ProfilSection id="tupoksi" title="Tugas Pokok dan Fungsi" muted={muted("tupoksi")}>
           <ProfilKartuTeks>
             <RichText html={tupoksi} className="max-w-none" />
           </ProfilKartuTeks>
@@ -72,7 +62,6 @@ export default async function ProfilPage() {
       )}
       <ProfilSection
         id="struktur-organisasi"
-        eyebrow="Organisasi"
         title="Struktur Organisasi"
         description="Disusun dari data atasan langsung setiap pegawai. Pilih nama untuk melihat detail."
         muted={muted("struktur-organisasi")}
@@ -81,7 +70,6 @@ export default async function ProfilPage() {
       </ProfilSection>
       <ProfilSection
         id="pegawai"
-        eyebrow="Tim kami"
         title="Direktori Pegawai"
         description="Kenali tim UPA TIK. Pilih kartu untuk melihat jabatan, atasan, dan sistem yang ditangani."
         muted={muted("pegawai")}
@@ -91,7 +79,6 @@ export default async function ProfilPage() {
       {ada("maklumat-pelayanan") && (
         <ProfilSection
           id="maklumat-pelayanan"
-          eyebrow="Komitmen"
           title="Maklumat Pelayanan"
           muted={muted("maklumat-pelayanan")}
         >

@@ -34,10 +34,10 @@ export function FilterChips({
             href={buatHref(o.value || undefined)}
             aria-current={isAktif ? "true" : undefined}
             className={cn(
-              "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+              "inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:h-9",
               isAktif
                 ? "border-primary bg-primary text-primary-foreground"
-                : "bg-background hover:bg-accent hover:text-accent-foreground",
+                : "bg-background hover:border-primary/40 hover:text-primary",
             )}
           >
             {o.label}

@@ -20,7 +20,10 @@ export function DownloadList({ items }: { items: Download[] }) {
   return (
     <ul className="divide-y rounded-xl border bg-card">
       {items.map((d) => (
-        <li key={d.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
+        <li
+          key={d.id}
+          className="flex flex-col gap-3 row-hover p-4 sm:flex-row sm:items-center sm:gap-4 sm:px-6"
+        >
           <div className="flex min-w-0 flex-1 items-start gap-3">
             <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-secondary text-secondary-foreground">
               <FileText className="size-5" aria-hidden />

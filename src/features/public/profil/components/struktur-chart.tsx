@@ -72,7 +72,7 @@ export function StrukturChart({
               <Orang
                 node={akar}
                 linkable={linkable}
-                className="w-full flex-col border-primary/40 p-5 text-center shadow-md ring-4 ring-secondary lg:max-w-xs"
+                className="w-full flex-col border-2 border-primary p-5 text-center lg:max-w-xs"
                 avatar="size-16 text-base"
               />
             </div>
@@ -178,7 +178,7 @@ function BarisStruktur({
             "lg:before:-top-5 lg:before:bottom-auto lg:before:left-1/2 lg:before:h-5 lg:after:hidden",
           )}
         >
-          <div className="relative rounded-2xl border bg-card p-4 shadow-sm">
+          <div className="relative rounded-xl border bg-card p-4">
             {k.judul && (
               <div className="flex items-center gap-3">
                 <span className="grid size-12 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">

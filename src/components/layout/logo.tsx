@@ -14,16 +14,14 @@ export function Logo({ className, inverse = false }: { className?: string; inver
       <span
         aria-hidden
         className={cn(
-          "grid size-10 shrink-0 place-items-center rounded-xl text-sm font-extrabold tracking-tight",
-          inverse
-            ? "bg-gradient-to-br from-highlight to-brand text-ink"
-            : "bg-gradient-to-br from-primary to-brand text-primary-foreground",
+          "grid size-10 shrink-0 place-items-center rounded-md font-heading text-sm font-bold tracking-tight",
+          inverse ? "bg-highlight text-highlight-foreground" : "bg-primary text-primary-foreground",
         )}
       >
         TIK
       </span>
       <span className="leading-tight">
-        <span className="block text-base font-extrabold tracking-tight">UPA TIK</span>
+        <span className="block font-heading text-base font-bold tracking-tight">UPA TIK</span>
         <span
           className={cn(
             "block text-xs",

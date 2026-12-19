@@ -8,7 +8,7 @@ export function InformasiList({ items }: { items: Informasi[] }) {
     return <EmptyState title="Belum ada informasi" description="Coba kata kunci atau tipe lain." />;
   }
   return (
-    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="divide-y border-y">
       {items.map((i) => (
         <li key={i.id}>
           <InformasiCard informasi={i} />

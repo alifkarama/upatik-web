@@ -18,11 +18,11 @@ export function SiteFooter({ setting }: { setting: SiteSetting }) {
   ];
 
   return (
-    <footer className="mt-auto bg-aurora text-ink-foreground">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
+    <footer className="mt-auto bg-ink text-ink-foreground">
+      <div className="container-page grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
         <div className="space-y-5 md:col-span-2 lg:col-span-1">
           <Logo inverse />
-          <p className="max-w-md text-sm text-ink-foreground/75">
+          <p className="max-w-md text-sm text-ink-foreground/80">
             Unit Penunjang Akademik Teknologi Informasi dan Komunikasi Politeknik Negeri Bali. Pusat
             informasi profil, katalog sistem informasi kampus, dan dokumen resmi TIK.
           </p>
@@ -48,8 +48,8 @@ export function SiteFooter({ setting }: { setting: SiteSetting }) {
         </div>
 
         <nav aria-label="Tautan footer">
-          <h2 className="text-eyebrow text-highlight">Jelajahi</h2>
-          <ul className="mt-4 grid grid-cols-2 gap-2 text-sm text-ink-foreground/75 md:grid-cols-1">
+          <h2 className="font-heading text-sm font-semibold text-highlight">Jelajahi</h2>
+          <ul className="mt-4 grid grid-cols-2 gap-2 text-sm text-ink-foreground/80 md:grid-cols-1">
             {NAV_PUBLIK.filter((n) => n.href !== "/").map((n) => (
               <li key={n.href}>
                 <Link
@@ -64,8 +64,8 @@ export function SiteFooter({ setting }: { setting: SiteSetting }) {
         </nav>
 
         <div>
-          <h2 className="text-eyebrow text-highlight">Tautan</h2>
-          <ul className="mt-4 space-y-2 text-sm text-ink-foreground/75">
+          <h2 className="font-heading text-sm font-semibold text-highlight">Tautan</h2>
+          <ul className="mt-4 space-y-2 text-sm text-ink-foreground/80">
             {tautan.map((s) => (
               <li key={s.nama}>
                 <a
@@ -84,7 +84,7 @@ export function SiteFooter({ setting }: { setting: SiteSetting }) {
         </div>
       </div>
       <div className="border-t border-ink-foreground/10">
-        <p className="container-page py-5 text-xs text-ink-foreground/60">
+        <p className="container-page py-5 text-xs text-ink-foreground/70">
           © {new Date().getFullYear()} {setting.nama_situs}. Hak cipta dilindungi.
         </p>
       </div>

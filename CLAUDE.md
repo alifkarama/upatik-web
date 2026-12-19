@@ -54,7 +54,7 @@ src/
 │   └── globals.css                   # Tailwind + token tema shadcn
 ├── features/                         # komponen dan logika per fitur (bagian 7 rancangan)
 │   ├── public/
-│   │   ├── home/components/          # akses-cepat.tsx, statistik-ringkas.tsx
+│   │   ├── home/components/          # hero.tsx (papan direktori Akses Cepat + ringkasan angka)
 │   │   ├── profil/components/        # profil-section(-nav).tsx, struktur-chart.tsx, pegawai-directory.tsx (modal), pegawai-detail.tsx
 │   │   ├── layanan/components/
 │   │   ├── sistem/components/        # sistem-list.tsx, sistem-detail.tsx, status-kelola-badge.tsx
@@ -168,11 +168,14 @@ Nama domain memakai Bahasa Indonesia sesuai rancangan (pegawai, sistem, layanan,
 ## Design system
 
 - Semua warna ada di `:root` dan `.dark` pada `src/app/globals.css`. Palet saat ini sementara; untuk warna resmi cukup ganti nilainya di sana.
-- Palet sementara: `primary` sky blue (versi gelap agar teks putih lolos AA), `brand` sky blue cerah #0ea5e9 (hanya gradasi/dekorasi, bukan teks), `ink` biru malam (hero, footer, pita CTA), `highlight` aqua (CTA dan label di atas bidang gelap). Token semantik: `success`, `warning`, `info` (masing-masing punya `-soft` dan `-soft-foreground` untuk badge).
-- Font: Plus Jakarta Sans (`font-sans`, `font-heading`); Geist Mono (`font-mono`) hanya untuk teks teknis seperti slug.
-- Gaya "modern cerah" (arah mirip jti.pnb.ac.id, tanpa meniru isinya): hero dan footer `bg-aurora` (ink + cahaya gradasi), judul halaman `bg-sky-wash`, kartu `rounded-2xl` putih dengan `card-hover` (terangkat + bayangan lembut), tombol hero berbentuk pil (`size="xl"`), angka statistik `text-gradient`, `text-eyebrow` (label kecil kapital di atas judul). Statistik beranda berupa kartu yang menimpa bagian bawah hero.
+- Arah visual "papan direktori kampus" (redesign 2026-12-19 dengan panduan skill Emil Kowalski, Impeccable, dan Taste): daftar berbaris dengan garis tipis, bidang datar, satu warna biru institusi, aksen kuning marigold yang dipakai hemat.
+- Palet sementara: `primary` biru institusi (teks putih lolos AA), `brand` biru lebih terang (ikon/bidang kecil), `ink` biru malam datar (footer), `highlight` kuning marigold (penanda, badge pengumuman, judul kolom footer; bukan teks di atas putih). Token semantik: `success`, `warning`, `info` (masing-masing punya `-soft` dan `-soft-foreground` untuk badge).
+- Font: Schibsted Grotesk (`font-heading`), Public Sans (`font-sans`); Geist Mono (`font-mono`) hanya untuk teks teknis seperti slug.
+- Larangan gaya (dari Impeccable/Taste): tanpa teks bergradasi, glow/aurora, glassmorphism/blur dekoratif, label kecil kapital di atas judul (eyebrow), template angka besar, kartu ikon seragam sebagai struktur halaman, garis tebal di satu sisi kotak. Kedalaman cukup border; bayangan hanya untuk dialog/popover.
+- Daftar (sistem, informasi, layanan, unduhan) berupa baris `divide-y` dengan `row-hover` (latar tipis, hanya perangkat ber-hover). Kartu `rounded-xl` dengan border.
+- Gerak (Emil): `press` (skala 0.97 saat ditekan), easing `ease-(--ease-out)`, hover hanya `@media (hover: hover)`, satu momen masuk `enter-rise` di papan direktori beranda; semua mati dengan `prefers-reduced-motion`. Jangan `transition-all`. Target sentuh minimal 44px di HP.
 - Tipografi: pakai utility `text-display`, `text-h1` sampai `text-h4`, `text-lead`, bukan ukuran acak.
 - Tata letak: `container-page` (lebar maks 1280px + padding samping) dan `section-y` (jarak antarbagian 56/72/96px).
-- Varian tambahan: Button `highlight` dan ukuran `xl`; Badge `success`, `warning`, `info`, `highlight`.
+- Varian tambahan: Button `highlight` dan ukuran `xl` (48px, untuk aksi utama publik); Badge `success`, `warning`, `info`, `highlight`.
 - Target non-fungsional: responsif dari 360 px, WCAG 2.1 AA, metadata per halaman.
 - Format diurus Prettier (lebar baris 100, kutip ganda, titik koma). Jangan memformat manual.

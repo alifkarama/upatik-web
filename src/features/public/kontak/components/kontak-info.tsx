@@ -90,7 +90,7 @@ export function KontakInfo({ setting }: { setting: SiteSetting }) {
         )}
       </ul>
       <div className="space-y-3">
-        <div className="overflow-hidden rounded-2xl border bg-muted">
+        <div className="overflow-hidden rounded-xl border bg-muted">
           {setting.maps_embed ? (
             <iframe
               src={setting.maps_embed}
